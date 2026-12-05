@@ -13,7 +13,7 @@
 <script>
 // Детерминированная анимация: draw(t) рисует кадр на момент t (сек).
 // Безопасные зоны Meta 9:16: сверху 270, снизу 670, слева 65, справа 120.
-const W=1080,H=1920,DUR=39;
+const W=1080,H=1920,SHIFT=6,DUR=45,AB0=27.6;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const FONT='Inter,"DejaVu Sans",sans-serif';
 const C={bg:'#08050E',bg2:'#1B0A26',mint:'#5CF2B0',amber:'#FFC857',red:'#FF6A3D',pink:'#FF3D9A',white:'#FFF7FB',grey:'#A79BB8',line:'#3A2450'};
@@ -286,8 +286,8 @@ function drawFoot(t){
   if(s)txt(s,CX,1236,20,'rgba(139,151,184,.95)',500,'center',1);
 }
 
-function draw(t){
-  ctx.save();ctx.clearRect(0,0,W,H);bg(t);
+function drawAt(t){
+  ctx.save();ctx.clearRect(0,0,W,H);bg(window.__rt);
   // сцена A/C: граф
   const preA=t<T.BORN;
   const aGraph=preA?(1-clamp((t-3.3)/.4)):(1-clamp((t-18.9)/.5));
@@ -299,6 +299,39 @@ function draw(t){
   drawCards(t);drawMoney(t);drawTitles(t);drawCTA(t);drawFoot(t);
   ctx.restore();
 }
+
+// ---- сцена «Точка А → Точка Б» ----
+function drawAB(t){
+  const u=t-AB0,k=clamp(u/.5)*(1-clamp((u-SHIFT+.5)/.5));if(k<=0)return;
+  ctx.save();ctx.globalAlpha=k;
+  txt('От точки А к точке Б',CX,325,58,C.white,900);
+  const aIn=easeOut((u-.3)/.6),bIn=easeOut((u-2.6)/.6);
+  const ROWS_A=['Ответ — когда освободитесь','Запись — вручную в переписке','Ночные заявки — теряются'];
+  const ROWS_B=['Ответ — сразу, 24/7','Запись — сама, в Vagaro','Ночные заявки — ловятся'];
+  function card(y,tag,head,rows,fill,stroke,glow,col,inA,t0){
+    ctx.save();ctx.globalAlpha*=inA;ctx.translate(0,(1-inA)*40);
+    glass(SAFE.x0+10,y,SAFE.x1-SAFE.x0-20,300,34,fill,stroke,glow);
+    ctx.beginPath();ctx.arc(SAFE.x0+90,y+78,44,0,7);ctx.fillStyle=col;ctx.fill();txt(tag,SAFE.x0+90,y+80,54,'#fff',900);
+    txt(head,SAFE.x0+160,y+78,44,'#fff',900,'left');
+    rows.forEach((r,i)=>{const ri=easeOut((u-t0-i*.35)/.4);if(ri<=0)return;ctx.save();ctx.globalAlpha*=ri;ctx.translate((1-ri)*30,0);
+      txt(tag==='А'?'✕':'✓',SAFE.x0+62,y+152+i*54,32,col,900);txt(r,SAFE.x0+100,y+152+i*54,32,'#fff',700,'left');ctx.restore()});
+    ctx.restore()}
+  card(390,'А','Сейчас',ROWS_A,'rgba(58,22,18,.92)','rgba(255,106,61,.5)','rgba(255,106,61,.25)',C.red,aIn,.7);
+  // путь А→Б
+  const py0=700,py1=880,pk=clamp((u-1.9)/.9);
+  if(pk>0){ctx.save();ctx.globalAlpha*=pk;ctx.strokeStyle=C.pink;ctx.lineWidth=5;ctx.setLineDash([16,12]);ctx.lineDashOffset=-u*80;ctx.beginPath();ctx.moveTo(CX,py0);ctx.lineTo(CX,py1);ctx.stroke();ctx.setLineDash([]);
+    const dy=lerp(py0,py1,(u*.9)%1);ctx.shadowColor=C.pink;ctx.shadowBlur=24;ctx.beginPath();ctx.arc(CX,dy,11,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.shadowBlur=0;
+    ctx.translate(CX,(py0+py1)/2);const sc=easeBack((u-2.0)/.5);ctx.scale(Math.max(.01,sc),Math.max(.01,sc));glass(-130,-26,260,52,26,C.pink,'rgba(255,255,255,.4)','rgba(255,61,154,.5)');txt('AI-агент Bella',0,1,26,'#fff',800);ctx.restore()}
+  card(880,'Б','С агентом',ROWS_B,'rgba(10,70,52,.95)','rgba(92,242,176,.6)','rgba(92,242,176,.3)',C.mint,bIn,3.0);
+  ctx.restore();
+}
+function draw(t){
+  window.__rt=t;
+  if(t<AB0+SHIFT*0+0&&true){return drawAt(t)}
+  if(t<AB0+SHIFT){ctx.save();ctx.clearRect(0,0,W,H);bg(t);drawAB(t);ctx.restore();return}
+  drawAt(t-SHIFT);
+}
+
 window.draw=draw;window.DUR=DUR;window.NODES=NODES;window.EVENTS=EVENTS;window.FEED=FEED;window.CONV=CONV;window.T=T;
 draw(0);
 </script>
