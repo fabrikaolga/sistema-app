@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>Кейс: AI текстовый агент для медспа (California)</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,DUR=125.2,OFF=3.2,FONT='Inter, "Helvetica Neue", Arial, sans-serif';
+const C={bg:'#08050E',bg2:'#1B0A26',mint:'#5CF2B0',amber:'#FFC857',red:'#FF5A4A',pink:'#FF3D9A',white:'#FFF7FB',grey:'#B9ACC9',line:'#3A2450'};
+const WORDS0=[{"w": "Телефон", "s": 0.0, "e": 0.469}, {"w": "звонит,", "s": 0.51, "e": 0.978}, {"w": "а", "s": 1.019, "e": 1.136}, {"w": "у", "s": 1.146, "e": 1.264}, {"w": "вас", "s": 1.274, "e": 1.508}, {"w": "заняты", "s": 1.529, "e": 1.939}, {"w": "руки.", "s": 1.974, "e": 2.326}, {"w": "Мастер", "s": 2.521, "e": 2.879}, {"w": "работает", "s": 2.91, "e": 3.369}, {"w": "с", "s": 3.409, "e": 3.512}, {"w": "клиентом.", "s": 3.52, "e": 4.031}, {"w": "Администратор", "s": 4.215, "e": 4.924}, {"w": "занят", "s": 4.985, "e": 5.289}, {"w": "у", "s": 5.315, "e": 5.417}, {"w": "стойки.", "s": 5.425, "e": 5.83}, {"w": "Пока", "s": 6.009, "e": 6.27}, {"w": "вы", "s": 6.293, "e": 6.449}, {"w": "освободитесь,", "s": 6.463, "e": 7.195}, {"w": "клиент", "s": 7.258, "e": 7.624}, {"w": "уже", "s": 7.656, "e": 7.865}, {"w": "ушёл", "s": 7.883, "e": 8.145}, {"w": "к", "s": 8.167, "e": 8.272}, {"w": "конкурентам.", "s": 8.281, "e": 8.96}, {"w": "В", "s": 9.345, "e": 9.462}, {"w": "США", "s": 9.472, "e": 9.706}, {"w": "шестьдесят", "s": 9.726, "e": 10.369}, {"w": "два", "s": 10.425, "e": 10.659}, {"w": "процента", "s": 10.679, "e": 11.205}, {"w": "клиентов,", "s": 11.251, "e": 11.835}, {"w": "которые", "s": 11.886, "e": 12.353}, {"w": "не", "s": 12.394, "e": 12.569}, {"w": "дозвонились,", "s": 12.584, "e": 13.344}, {"w": "уходят", "s": 13.41, "e": 13.819}, {"w": "к", "s": 13.855, "e": 13.972}, {"w": "конкурентам.", "s": 13.982, "e": 14.742}, {"w": "А", "s": 14.966, "e": 15.068}, {"w": "восемьдесят", "s": 15.077, "e": 15.689}, {"w": "пять", "s": 15.742, "e": 15.997}, {"w": "процентов", "s": 16.019, "e": 16.529}, {"w": "из", "s": 16.573, "e": 16.726}, {"w": "них", "s": 16.739, "e": 16.943}, {"w": "не", "s": 16.961, "e": 17.114}, {"w": "перезванивают.", "s": 17.127, "e": 17.892}, {"w": "Одна", "s": 18.121, "e": 18.389}, {"w": "пропущенная", "s": 18.412, "e": 19.054}, {"w": "заявка", "s": 19.11, "e": 19.485}, {"w": "в", "s": 19.517, "e": 19.624}, {"w": "медспа", "s": 19.634, "e": 20.008}, {"w": "это", "s": 20.041, "e": 20.255}, {"w": "четыреста", "s": 20.274, "e": 20.809}, {"w": "шестьдесят", "s": 20.856, "e": 21.444}, {"w": "пять", "s": 21.495, "e": 21.763}, {"w": "долларов.", "s": 21.786, "e": 22.322}, {"w": "Знакомо?", "s": 22.56, "e": 23.113}, {"w": "Вечером", "s": 23.341, "e": 23.742}, {"w": "вы", "s": 23.776, "e": 23.926}, {"w": "отвечаете", "s": 23.94, "e": 24.44}, {"w": "в", "s": 24.483, "e": 24.583}, {"w": "директе,", "s": 24.592, "e": 25.042}, {"w": "в", "s": 25.081, "e": 25.181}, {"w": "WhatsApp,", "s": 25.19, "e": 25.69}, {"w": "в", "s": 25.734, "e": 25.834}, {"w": "Facebook,", "s": 25.842, "e": 26.342}, {"w": "в", "s": 26.386, "e": 26.486}, {"w": "Telegram.", "s": 26.495, "e": 26.995}, {"w": "А", "s": 27.199, "e": 27.337}, {"w": "хочется,", "s": 27.349, "e": 27.972}, {"w": "чтобы", "s": 28.026, "e": 28.441}, {"w": "клиенты", "s": 28.477, "e": 29.031}, {"w": "записывались", "s": 29.079, "e": 29.978}, {"w": "сами.", "s": 30.056, "e": 30.471}, {"w": "Вот", "s": 30.7, "e": 30.806}, {"w": "кейс.", "s": 30.815, "e": 30.974}, {"w": "Клиника", "s": 30.988, "e": 31.352}, {"w": "эстетической", "s": 31.383, "e": 31.974}, {"w": "медицины", "s": 32.026, "e": 32.435}, {"w": "в", "s": 32.47, "e": 32.561}, {"w": "Калифорнии.", "s": 32.569, "e": 33.115}, {"w": "Мы", "s": 33.33, "e": 33.512}, {"w": "внедрили", "s": 33.528, "e": 34.077}, {"w": "AI", "s": 34.124, "e": 34.307}, {"w": "агента:", "s": 34.323, "e": 34.81}, {"w": "мессенджеры", "s": 34.853, "e": 35.584}, {"w": "плюс", "s": 35.647, "e": 35.952}, {"w": "календарь", "s": 35.978, "e": 36.588}, {"w": "Vagaro.", "s": 36.641, "e": 37.128}, {"w": "Вот", "s": 37.329, "e": 37.538}, {"w": "переписка.", "s": 37.556, "e": 38.132}, {"w": "Агент", "s": 38.34, "e": 38.696}, {"w": "называет", "s": 38.727, "e": 39.261}, {"w": "только", "s": 39.308, "e": 39.723}, {"w": "цены", "s": 39.759, "e": 40.056}, {"w": "из", "s": 40.082, "e": 40.26}, {"w": "базы,", "s": 40.275, "e": 40.631}, {"w": "считает", "s": 40.662, "e": 41.137}, {"w": "скидки", "s": 41.178, "e": 41.594}, {"w": "и", "s": 41.63, "e": 41.748}, {"w": "ведёт", "s": 41.759, "e": 42.115}, {"w": "диалог", "s": 42.146, "e": 42.561}, {"w": "мультиязычно:", "s": 42.597, "e": 43.428}, {"w": "с", "s": 43.5, "e": 43.619}, {"w": "клиентом", "s": 43.629, "e": 44.163}, {"w": "на", "s": 44.21, "e": 44.388}, {"w": "его", "s": 44.403, "e": 44.641}, {"w": "языке.", "s": 44.661, "e": 45.077}, {"w": "Депозит", "s": 45.283, "e": 45.796}, {"w": "и", "s": 45.841, "e": 45.969}, {"w": "отмена.", "s": 45.98, "e": 46.492}, {"w": "Строго", "s": 46.681, "e": 47.043}, {"w": "по", "s": 47.074, "e": 47.229}, {"w": "правилам:", "s": 47.243, "e": 47.759}, {"w": "пятьдесят", "s": 47.804, "e": 48.321}, {"w": "долларов", "s": 48.366, "e": 48.831}, {"w": "за", "s": 48.871, "e": 49.026}, {"w": "первый", "s": 49.04, "e": 49.401}, {"w": "визит,", "s": 49.433, "e": 49.794}, {"w": "возврат", "s": 49.826, "e": 50.239}, {"w": "при", "s": 50.275, "e": 50.481}, {"w": "отмене", "s": 50.499, "e": 50.861}, {"w": "за", "s": 50.893, "e": 51.048}, {"w": "двадцать", "s": 51.061, "e": 51.526}, {"w": "четыре", "s": 51.566, "e": 51.928}, {"w": "часа.", "s": 51.959, "e": 52.269}, {"w": "Правила", "s": 52.454, "e": 52.918}, {"w": "клиники:", "s": 52.958, "e": 53.479}, {"w": "опоздание,", "s": 53.525, "e": 54.162}, {"w": "перенос", "s": 54.217, "e": 54.681}, {"w": "пакета.", "s": 54.721, "e": 55.185}, {"w": "По", "s": 55.374, "e": 55.529}, {"w": "настроенным", "s": 55.542, "e": 56.16}, {"w": "сценариям", "s": 56.213, "e": 56.728}, {"w": "агент", "s": 56.773, "e": 57.081}, {"w": "передаёт", "s": 57.108, "e": 57.571}, {"w": "вопрос", "s": 57.611, "e": 57.972}, {"w": "команде.", "s": 58.003, "e": 58.466}, {"w": "На", "s": 58.674, "e": 58.846}, {"w": "вопрос", "s": 58.861, "e": 59.262}, {"w": "Почему", "s": 59.296, "e": 59.697}, {"w": "вы?", "s": 59.732, "e": 59.961}, {"w": "только", "s": 60.174, "e": 60.557}, {"w": "факты,", "s": 60.59, "e": 60.973}, {"w": "результаты", "s": 61.007, "e": 61.609}, {"w": "и", "s": 61.661, "e": 61.77}, {"w": "отзывы.", "s": 61.78, "e": 62.218}, {"w": "График", "s": 62.384, "e": 62.803}, {"w": "работы", "s": 62.839, "e": 63.258}, {"w": "и", "s": 63.294, "e": 63.414}, {"w": "способы", "s": 63.424, "e": 63.902}, {"w": "оплаты.", "s": 63.944, "e": 64.422}, {"w": "Скидка", "s": 64.607, "e": 65.01}, {"w": "семь", "s": 65.045, "e": 65.332}, {"w": "процентов", "s": 65.357, "e": 65.933}, {"w": "за", "s": 65.983, "e": 66.156}, {"w": "оплату", "s": 66.171, "e": 66.574}, {"w": "через", "s": 66.609, "e": 66.954}, {"w": "Zelle", "s": 66.984, "e": 67.33}, {"w": "и", "s": 67.36, "e": 67.475}, {"w": "пять", "s": 67.485, "e": 67.773}, {"w": "через", "s": 67.798, "e": 68.143}, {"w": "Venmo.", "s": 68.173, "e": 68.576}, {"w": "Агент", "s": 68.751, "e": 69.095}, {"w": "считает", "s": 69.124, "e": 69.582}, {"w": "цену", "s": 69.622, "e": 69.907}, {"w": "и", "s": 69.932, "e": 70.047}, {"w": "просит", "s": 70.057, "e": 70.457}, {"w": "отзыв", "s": 70.492, "e": 70.835}, {"w": "на", "s": 70.864, "e": 71.036}, {"w": "Yelp", "s": 71.051, "e": 71.337}, {"w": "и", "s": 71.362, "e": 71.476}, {"w": "в", "s": 71.486, "e": 71.6}, {"w": "Google.", "s": 71.61, "e": 72.068}, {"w": "Запись.", "s": 72.241, "e": 72.716}, {"w": "Агент", "s": 72.907, "e": 73.227}, {"w": "проверяет", "s": 73.255, "e": 73.788}, {"w": "свободные", "s": 73.835, "e": 74.368}, {"w": "окна", "s": 74.415, "e": 74.681}, {"w": "и", "s": 74.704, "e": 74.811}, {"w": "присылает", "s": 74.82, "e": 75.354}, {"w": "ссылку", "s": 75.4, "e": 75.773}, {"w": "на", "s": 75.806, "e": 75.966}, {"w": "запись.", "s": 75.98, "e": 76.407}, {"w": "Если", "s": 76.586, "e": 76.858}, {"w": "клиенту", "s": 76.881, "e": 77.316}, {"w": "семнадцать,", "s": 77.354, "e": 78.007}, {"w": "просит", "s": 78.064, "e": 78.444}, {"w": "форму", "s": 78.477, "e": 78.804}, {"w": "от", "s": 78.832, "e": 78.995}, {"w": "родителей", "s": 79.009, "e": 79.553}, {"w": "и", "s": 79.601, "e": 79.709}, {"w": "зовёт", "s": 79.719, "e": 80.045}, {"w": "команду.", "s": 80.074, "e": 80.563}, {"w": "Вот", "s": 80.742, "e": 80.965}, {"w": "куда", "s": 80.984, "e": 81.263}, {"w": "ведёт", "s": 81.287, "e": 81.621}, {"w": "ссылка.", "s": 81.65, "e": 82.096}, {"w": "Страница", "s": 82.26, "e": 82.816}, {"w": "услуг", "s": 82.864, "e": 83.234}, {"w": "Vagaro.", "s": 83.266, "e": 83.76}, {"w": "Услуга,", "s": 83.941, "e": 84.264}, {"w": "дата,", "s": 84.292, "e": 84.534}, {"w": "время,", "s": 84.555, "e": 84.838}, {"w": "оплата.", "s": 84.862, "e": 85.185}, {"w": "А", "s": 85.362, "e": 85.493}, {"w": "вопросы", "s": 85.505, "e": 86.031}, {"w": "о", "s": 86.077, "e": 86.209}, {"w": "беременности", "s": 86.22, "e": 87.076}, {"w": "и", "s": 87.15, "e": 87.282}, {"w": "противопоказаниях", "s": 87.293, "e": 88.478}, {"w": "агент", "s": 88.581, "e": 88.976}, {"w": "по", "s": 89.011, "e": 89.208}, {"w": "настроенному", "s": 89.225, "e": 90.081}, {"w": "сценарию", "s": 90.155, "e": 90.748}, {"w": "передаёт", "s": 90.799, "e": 91.392}, {"w": "команде.", "s": 91.443, "e": 92.036}, {"w": "А", "s": 92.232, "e": 92.34}, {"w": "это", "s": 92.349, "e": 92.564}, {"w": "часть", "s": 92.583, "e": 92.906}, {"w": "сценариев", "s": 92.934, "e": 93.472}, {"w": "внутри.", "s": 93.519, "e": 93.95}, {"w": "Маршрутизация,", "s": 94.161, "e": 94.793}, {"w": "напоминание", "s": 94.848, "e": 95.354}, {"w": "через", "s": 95.397, "e": 95.65}, {"w": "три", "s": 95.672, "e": 95.841}, {"w": "часа", "s": 95.855, "e": 96.066}, {"w": "после", "s": 96.085, "e": 96.337}, {"w": "визита,", "s": 96.359, "e": 96.696}, {"w": "просьба", "s": 96.726, "e": 97.063}, {"w": "об", "s": 97.092, "e": 97.219}, {"w": "отзыве.", "s": 97.23, "e": 97.567}, {"w": "Администратор", "s": 97.755, "e": 98.709}, {"w": "в", "s": 98.792, "e": 98.928}, {"w": "Калифорнии", "s": 98.94, "e": 99.69}, {"w": "обходится", "s": 99.755, "e": 100.436}, {"w": "от", "s": 100.495, "e": 100.7}, {"w": "пятидесяти", "s": 100.718, "e": 101.467}, {"w": "девяти", "s": 101.532, "e": 102.009}, {"w": "тысяч", "s": 102.051, "e": 102.459}, {"w": "долларов", "s": 102.495, "e": 103.108}, {"w": "в", "s": 103.162, "e": 103.298}, {"w": "год.", "s": 103.31, "e": 103.65}, {"w": "Агент", "s": 103.809, "e": 103.889}, {"w": "около", "s": 103.896, "e": 103.976}, {"w": "ста", "s": 103.983, "e": 104.036}, {"w": "долларов", "s": 104.041, "e": 104.161}, {"w": "в", "s": 104.172, "e": 104.198}, {"w": "месяц.", "s": 104.201, "e": 104.294}, {"w": "Это", "s": 104.434, "e": 104.667}, {"w": "три", "s": 104.688, "e": 104.921}, {"w": "доллара", "s": 104.941, "e": 105.408}, {"w": "тридцать", "s": 105.449, "e": 105.974}, {"w": "три", "s": 106.019, "e": 106.253}, {"w": "цента", "s": 106.273, "e": 106.623}, {"w": "в", "s": 106.654, "e": 106.77}, {"w": "день.", "s": 106.78, "e": 107.131}, {"w": "Дешевле", "s": 107.27, "e": 107.722}, {"w": "чашки", "s": 107.761, "e": 108.1}, {"w": "латте.", "s": 108.129, "e": 108.525}, {"w": "Две", "s": 108.693, "e": 108.944}, {"w": "дополнительные", "s": 108.966, "e": 109.907}, {"w": "записи", "s": 109.989, "e": 110.429}, {"w": "в", "s": 110.467, "e": 110.592}, {"w": "неделю", "s": 110.603, "e": 111.043}, {"w": "по", "s": 111.081, "e": 111.269}, {"w": "сто", "s": 111.286, "e": 111.537}, {"w": "пятьдесят", "s": 111.558, "e": 112.186}, {"w": "долларов", "s": 112.241, "e": 112.806}, {"w": "это", "s": 112.855, "e": 113.106}, {"w": "плюс", "s": 113.128, "e": 113.441}, {"w": "пятнадцать", "s": 113.469, "e": 114.159}, {"w": "тысяч", "s": 114.219, "e": 114.596}, {"w": "шестьсот", "s": 114.629, "e": 115.193}, {"w": "долларов", "s": 115.243, "e": 115.808}, {"w": "выручки", "s": 115.857, "e": 116.359}, {"w": "в", "s": 116.402, "e": 116.528}, {"w": "год.", "s": 116.539, "e": 116.853}, {"w": "Хотите", "s": 117.042, "e": 117.37}, {"w": "проверить", "s": 117.398, "e": 117.867}, {"w": "на", "s": 117.908, "e": 118.048}, {"w": "вашем", "s": 118.06, "e": 118.341}, {"w": "бизнесе?", "s": 118.366, "e": 118.787}, {"w": "Напишите", "s": 118.972, "e": 119.393}, {"w": "в", "s": 119.429, "e": 119.523}, {"w": "директ", "s": 119.531, "e": 119.858}, {"w": "слово", "s": 119.886, "e": 120.167}, {"w": "ДЕМО.", "s": 120.191, "e": 120.472}];const WORDS=WORDS0.map(x=>({w:x.w,s:x.s+OFF,e:x.e+OFF}));
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const IMG={};const SRC={c1:'../screens/safe/case-chat-01.png',c2:'../screens/safe/case-chat-02.png',c3:'../screens/safe/case-chat-03.png',c4:'../screens/safe/case-chat-04.png',c5:'../screens/safe/case-chat-05.png',c6:'../screens/safe/case-chat-06.png',f1:'../screens/safe/case-flow-01-router.png',f2:'../screens/safe/case-flow-02-followup.png',f3:'../screens/safe/case-flow-03-promo.png',vag:'../screens/safe/case-vagaro-services.png',site:'../screens/safe/case-site-about.png',o1:'../assets/gen/olga-pose1-confident.jpg',o2:'../assets/gen/olga-pose2-phone.jpg',o3:'../assets/gen/olga-pose3-invite.jpg',bg:'../assets/gen/bg-clinic-bright.jpg',hm:'../assets/gen/hands-master.jpg',ab:'../assets/gen/admin-busy.jpg',ca:'../assets/gen/client-angry.jpg',bgs:'../assets/gen/bg-treatment-room.jpg'};
+window.READY=Promise.all(Object.entries(SRC).map(([k,u])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r()};i.onerror=()=>{console.error('img fail '+u);r()};i.src=u;}))).then(()=>document.fonts&&document.fonts.ready);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{if(x<=0.0001)return 0;const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ei=x=>x*x*x;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function rnd(n){const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+function T(s,x,y,size,col,wt=800,al='left',ls=0){ctx.font=`${wt} ${size}px ${FONT}`;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='alphabetic';ctx.letterSpacing=ls+'px';ctx.fillText(s,x,y);ctx.letterSpacing='0px';}
+function TW(s,size,wt=800,ls=0){ctx.font=`${wt} ${size}px ${FONT}`;ctx.letterSpacing=ls+'px';const w=ctx.measureText(s).width;ctx.letterSpacing='0px';return w;}
+function wrap(s,maxW,size,wt=800){const ws=s.split(' ');const L=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(TW(t,size,wt)>maxW&&cur){L.push(cur);cur=w}else cur=t}if(cur)L.push(cur);return L}
+function TL(s,x,y,size,col,wt,al,maxW,lh){const L=wrap(s,maxW,size,wt);L.forEach((l,i)=>T(l,x,y+i*(lh||size*1.15),size,col,wt,al));return L.length}
+function drawIcon(n,x,y,s,alpha){
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha*=alpha;const r=s/2;
+  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=24;ctx.shadowOffsetY=10;
+  if(n==='ig'){const g=ctx.createLinearGradient(-r,r,r,-r);g.addColorStop(0,'#FEDA75');g.addColorStop(.35,'#FA7E1E');g.addColorStop(.6,'#D62976');g.addColorStop(1,'#4F5BD5');rr(-r,-r,s,s,s*.28);ctx.fillStyle=g;ctx.fill();ctx.shadowColor='transparent';
+    ctx.strokeStyle='#fff';ctx.lineWidth=s*.07;rr(-r*.55,-r*.55,r*1.1,r*1.1,r*.34);ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.26,0,7);ctx.stroke();ctx.beginPath();ctx.arc(r*.34,-r*.34,r*.06,0,7);ctx.fillStyle='#fff';ctx.fill();}
+  else if(n==='wa'){ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle='#25D366';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#fff';ctx.lineWidth=s*.07;ctx.beginPath();ctx.arc(0,-s*.02,r*.52,Math.PI*.78,Math.PI*2.55);ctx.stroke();ctx.beginPath();ctx.moveTo(-r*.42,r*.52);ctx.lineTo(-r*.6,r*.72);ctx.lineTo(-r*.28,r*.64);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-r*.08,-r*.02,r*.12,0,7);ctx.fill();}
+  else if(n==='fb'){ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle='#1877F2';ctx.fill();ctx.shadowColor='transparent';ctx.fillStyle='#fff';ctx.font=`900 ${s*.9}px Arial, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('f',r*.12,r*.62);}
+  else if(n==='tg'){ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle='#2AABEE';ctx.fill();ctx.shadowColor='transparent';ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-r*.55,-r*.02);ctx.lineTo(r*.6,-r*.4);ctx.lineTo(r*.3,r*.5);ctx.lineTo(-r*.05,r*.18);ctx.lineTo(-r*.28,r*.4);ctx.lineTo(-r*.22,r*.1);ctx.closePath();ctx.fill();}
+  else if(n==='va'){rr(-r,-r,s,s,s*.26);ctx.fillStyle='#E4484A';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#fff';ctx.lineWidth=s*.09;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-r*.42,-r*.38);ctx.lineTo(0,r*.46);ctx.lineTo(r*.42,-r*.38);ctx.stroke();}
+  ctx.shadowColor='transparent';ctx.globalAlpha*=.22;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-r*.15,-r*.55,r*.7,r*.28,-.3,0,7);ctx.fill();
+  ctx.restore();
+}
+/* ---------- фон: глянцевые розовые сферы + виньетка ---------- */
+const SPH=[[.12,.22,150,0],[.9,.3,110,1],[.78,.62,190,2],[.1,.7,120,3],[.5,.88,90,4],[.92,.9,130,5],[.3,.45,70,6]];
+function bg(t,mood){
+  const im=IMG.bg;ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  if(im){const z=1.06+.03*Math.sin(t*.15);ctx.save();ctx.translate(W/2+Math.sin(t*.2)*14,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore();}
+  if(mood==='red'){ctx.fillStyle='rgba(120,10,10,.22)';ctx.fillRect(0,0,W,H)}
+}
+function photo(k,t,shade){const im=IMG[k];if(!im)return;const z=1.02+.04*Math.min(1,t/6);ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore();
+  const g=ctx.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,'rgba(10,4,16,0)');g.addColorStop(1,'rgba(10,4,16,'+(shade||.85)+')');ctx.fillStyle=g;ctx.fillRect(0,H*.35,W,H*.65);
+  const g2=ctx.createLinearGradient(0,0,0,500);g2.addColorStop(0,'rgba(10,4,16,.55)');g2.addColorStop(1,'rgba(10,4,16,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,500);}
+let GRAIN=null;
+function grain(t){
+  if(!GRAIN){GRAIN=document.createElement('canvas');GRAIN.width=GRAIN.height=256;const g=GRAIN.getContext('2d');const d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.floor(rnd(i)*255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=30}g.putImageData(d,0,0)}
+  const ox=Math.floor(rnd(Math.floor(t*30))*256),oy=Math.floor(rnd(Math.floor(t*30)+9)*256);
+  ctx.save();ctx.globalAlpha=.3;ctx.globalCompositeOperation='overlay';
+  for(let x=-256+ox%256;x<W;x+=256)for(let y=-256+oy%256;y<H;y+=256)ctx.drawImage(GRAIN,x,y);
+  ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+/* ---------- плашки ---------- */
+function plaque(txt,x,y,t,a,b,col,size=40,al='left',icon){
+  if(t<a||t>b+.35)return;
+  const pin=eb(pr(t,a,a+.35)),pout=1-pr(t,b,b+.3);const k=Math.min(pin,pout);if(k<=0)return;
+  ctx.save();const tw=TW(txt,size,800)+(icon?size*1.3:0);const pw=tw+56,ph=size*1.9;
+  let px=x;if(al==='center')px=x-pw/2;if(al==='right')px=x-pw;
+  ctx.translate(px+pw/2,y+ph/2);ctx.scale(k,k);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;
+  rr(-pw/2,-ph/2,pw,ph,ph/2);ctx.fillStyle=col;ctx.fill();ctx.shadowColor='transparent';
+  ctx.fillStyle=(col===C.amber||col===C.mint||col==='#fff')?'#1b0a26':'#fff';
+  let tx=-pw/2+28;if(icon){T(icon,tx+size*.3,size*.36,size*.95,ctx.fillStyle,900,'center');tx+=size*1.3}
+  T(txt,tx,size*.36,size,ctx.fillStyle,800);
+  ctx.restore();
+}
+/* многострочная крупная надпись с попапом */
+function big(lines,x,y,size,cols,t,a,al='left',lh=1.02,wt=900){
+  lines.forEach((l,i)=>{const k=eb(pr(t,a+i*.14,a+i*.14+.4));if(k<=0)return;ctx.save();ctx.globalAlpha=cl(k);
+    const yy=y+i*size*lh+(1-k)*40;T(l,x,yy,size,'rgba(0,0,0,.45)',wt,al,-2);T(l,x,yy-3,size,cols[i%cols.length],wt,al,-2);ctx.restore()});
+}
+/* окно со скрином: image, область src (sx,sy,sw,sh), позиция окна */
+function win(img,x,y,w,h,src,t,a,b,opts={}){
+  if(!img||t<a||t>b+.4)return;
+  const kin=eb(pr(t,a,a+.45)),kout=1-ei(pr(t,b,b+.35));const k=Math.min(kin,kout);if(k<=0)return;
+  ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate((opts.rot||0)*(1-eo(pr(t,a,a+.6)))+(opts.tilt||0));ctx.scale(k,k);ctx.globalAlpha=cl(k*1.4);
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=60;ctx.shadowOffsetY=28;
+  rr(-w/2,-h/2,w,h,26);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';
+  ctx.save();rr(-w/2,-h/2,w,h,26);ctx.clip();
+  const [sx,sy,sw,sh]=src;
+  // лёгкое «дыхание» камеры
+  const z=1+.025*Math.sin((t-a)*.9);ctx.scale(z,z);
+  ctx.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h);
+  if(opts.sweep){const s=pr(t,a+.2,a+1.0);if(s<1){const gx=-w/2+s*w*1.4-w*.2;const gr=ctx.createLinearGradient(gx-80,0,gx+80,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.fillRect(-w/2,-h/2,w,h)}}
+  ctx.restore();
+  ctx.restore();
+  return {x,y,w,h,sx:src[0],sy:src[1],sw:src[2],sh:src[3]};
+}
+/* подсветка области скрина (в координатах исходной картинки) */
+function hl(win_,rx,ry,rw,rh,t,a,b,col){
+  if(!win_||t<a||t>b+.3)return;const k=eb(pr(t,a,a+.3))*(1-pr(t,b,b+.3));if(k<=0)return;
+  const sc=win_.w/win_.sw;ctx.save();rr(win_.x,win_.y,win_.w,win_.h,26);ctx.clip();const X=win_.x+(rx-win_.sx)*sc,Y=win_.y+(ry-win_.sy)*sc,Ww=rw*sc,Hh=rh*sc;
+  ctx.save();ctx.globalAlpha=cl(k);ctx.shadowColor=col;ctx.shadowBlur=26;ctx.lineWidth=6;ctx.strokeStyle=col;
+  const pul=1+.012*Math.sin(t*9);rr(X-8*pul,Y-6*pul,Ww+16*pul,Hh+12*pul,14);ctx.stroke();
+  ctx.shadowColor='transparent';ctx.globalAlpha=cl(k)*.14;ctx.fillStyle=col;rr(X-8,Y-6,Ww+16,Hh+12,14);ctx.fill();ctx.restore();ctx.restore();
+  return {cx:X+Ww+8,cy:Y+Hh/2,X,Y,Ww,Hh};
+}
+function arrowTo(x1,y1,x2,y2,t,a,col){
+  const k=pr(t,a,a+.35);if(k<=0)return;ctx.save();ctx.globalAlpha=cl(k);ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';ctx.setLineDash([14,10]);ctx.lineDashOffset=-t*40;
+  const mx=x1+(x2-x1)*k,my=y1+(y2-y1)*k;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(mx,my);ctx.stroke();ctx.restore();
+}
+function stamp(txt,x,y,t,a,b,col,rot=-.12,size=46){
+  if(t<a||t>b+.3)return;const k=eb(pr(t,a,a+.35))*(1-pr(t,b,b+.3));if(k<=0)return;
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(k*1.0,k*1.0);ctx.globalAlpha=cl(k);
+  const w=TW(txt,size,900,3)+50,h=size*1.7;ctx.lineWidth=7;ctx.strokeStyle=col;rr(-w/2,-h/2,w,h,14);ctx.stroke();
+  ctx.fillStyle='rgba(8,5,14,.55)';rr(-w/2,-h/2,w,h,14);ctx.fill();T(txt,0,size*.34,size,col,900,'center',3);ctx.restore();
+}
+/* ---------- субтитры: караоке ---------- */
+const CH=[];(function(){let cur=[];for(const w of WORDS){cur.push(w);const txt=cur.map(x=>x.w).join(' ');if(/[.?!]$/.test(w.w)||cur.length>=4||txt.length>=19||(cur.length>=2&&/,$/.test(w.w))){CH.push(cur);cur=[]}}if(cur.length)CH.push(cur)})();
+function subs(t){
+  let ch=null;for(let i=0;i<CH.length;i++){const c=CH[i];const nx=CH[i+1];const s=c[0].s-.05,e=nx?nx[0].s-.02:c[c.length-1].e+.4;if(t>=s&&t<e){ch=c;break}}
+  if(!ch)return;
+  const words=ch.map(x=>x.w.replace(/[.,]$/,'')) ;
+  const full=words.join(' ');let size=64;let tw=TW(full,size,900);if(tw>800){size=Math.floor(64*800/tw);tw=TW(full,size,900)}
+  const k=eb(pr(t,ch[0].s-.05,ch[0].s+.15));
+  const cx=W/2,y=1195;ctx.save();ctx.globalAlpha=cl(k);ctx.translate(cx,y);ctx.scale(.94+.06*k,.94+.06*k);
+  const pw=Math.min(tw+80,880),ph=104;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=30;rr(-pw/2,-ph/2-8,pw,ph,30);ctx.fillStyle='rgba(8,5,14,.78)';ctx.fill();ctx.shadowColor='transparent';
+  let x=-tw/2;ctx.textAlign='left';
+  for(let i=0;i<ch.length;i++){const wd=words[i];const w=TW(wd,size,900);const act=t>=ch[i].s&&t<ch[i].e+.04,done=t>=ch[i].e+.04;
+    const col=act?C.mint:(done?'#fff':'rgba(255,247,251,.55)');
+    if(act){ctx.save();ctx.shadowColor=C.mint;ctx.shadowBlur=24;T(wd,x,12,size*1.0,col,900,'left');ctx.restore()}
+    T(wd,x,12,size,col,900,'left');x+=w+TW(' ',size,900)}
+  ctx.restore();
+}
+/* ---------- верхняя метка и прогресс ---------- */
+function chrome(t){
+  ctx.save();ctx.globalAlpha=.95;
+  rr(65,280,360,58,29);ctx.fillStyle='rgba(255,61,154,.92)';ctx.fill();
+  T('ПО РЕАЛЬНОМУ КЕЙСУ',90,320,30,'#fff',900,'left',1);
+  T('Fabrika Business AI',960,320,30,'rgba(255,247,251,.8)',700,'right');
+  ctx.fillStyle='rgba(255,255,255,.18)';rr(65,352,895,6,3);ctx.fill();ctx.fillStyle=C.mint;rr(65,352,895*cl(t/DUR),6,3);ctx.fill();
+  ctx.restore();
+}
+
+function phone(x,y,s,t,ring){
+  ctx.save();ctx.translate(x,y);const sh=ring?Math.sin(t*38)*6*Math.min(1,ring):0;ctx.rotate(sh*.012);ctx.scale(s,s);
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=60;ctx.shadowOffsetY=30;rr(-170,-340,340,680,56);ctx.fillStyle='#111';ctx.fill();ctx.shadowColor='transparent';
+  rr(-160,-330,320,660,48);const g=ctx.createLinearGradient(0,-330,0,330);g.addColorStop(0,'#2a1238');g.addColorStop(1,'#12081c');ctx.fillStyle=g;ctx.fill();
+  rr(-45,-318,90,26,13);ctx.fillStyle='#000';ctx.fill();
+  T('Входящий вызов',0,-200,30,'rgba(255,255,255,.7)',600,'center');
+  T('Новый клиент',0,-140,46,'#fff',800,'center');T('+1 (925) ••• ••••',0,-96,30,'rgba(255,255,255,.6)',600,'center');
+  ctx.beginPath();ctx.arc(0,-10,70,0,7);ctx.fillStyle='rgba(255,255,255,.14)';ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-30,22,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,40,40,28,0,Math.PI,0);ctx.fill();
+  if(ring){for(let i=0;i<3;i++){const p=((t*1.2+i/3)%1);ctx.save();ctx.globalAlpha=(1-p)*.6;ctx.strokeStyle=C.mint;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-10,70+p*90,0,7);ctx.stroke();ctx.restore()}}
+  ctx.beginPath();ctx.arc(-80,230,48,0,7);ctx.fillStyle=C.red;ctx.fill();ctx.beginPath();ctx.arc(80,230,48,0,7);ctx.fillStyle='#2ecc71';ctx.fill();
+  T('✕',-80,246,48,'#fff',900,'center');T('✆',80,246,48,'#fff',900,'center');
+  ctx.restore();
+}
+function bubble(txt,x,y,w,col,tc,t,a,size=36){
+  const k=eb(pr(t,a,a+.35));if(k<=0)return;const lines=wrap(txt,w-50,size,600);const h=lines.length*size*1.25+34;
+  ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.globalAlpha=cl(k);ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=24;ctx.shadowOffsetY=8;rr(0,0,w,h,26);ctx.fillStyle=col;ctx.fill();ctx.shadowColor='transparent';
+  lines.forEach((l,i)=>T(l,24,size+12+i*size*1.25,size,tc,600));ctx.restore();return h;
+}
+function counter(a,b,t0,t1,t){return Math.round(a+(b-a)*eo(pr(t,t0,t1)))}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+/* ---------- якоря по словам ---------- */
+const NW=WORDS.map(x=>x.w.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,''));
+function A(p){const tk=p.toLowerCase().replace(/ё/g,'е').split(' ').map(x=>x.replace(/[^a-zа-я0-9]/g,''));
+  for(let i=0;i<NW.length;i++){let ok=true;for(let j=0;j<tk.length;j++){if(NW[i+j]!==tk[j]){ok=false;break}}if(ok)return WORDS[i].s}
+  console.error('anchor miss: '+p);return 0}
+const K={cover:0,hook:OFF,stats:A('в сша'),pains:A('знакомо'),fear:A('а хочется'),intro:A('вот кейс'),c2:A('вот переписка'),c1:A('депозит и'),c3:A('правила клиники'),c4:A('на вопрос'),c5:A('график работы'),c6:A('запись агент'),vag:A('вот куда'),safe:A('а вопросы'),inside:A('а это часть'),num:A('администратор в'),cta:A('хотите проверить')};
+const SC=['cover','hook','stats','pains','fear','intro','c2','c1','c3','c4','c5','c6','vag','safe','inside','num','cta'];
+window.CUTS=SC.map(k=>K[k]);window.K=K;
+const sub=(a,b)=>({a,b});
+/* ---------- вспомогательные ---------- */
+const R1=930,R2=1010;
+function box(key,t,a,b,cfg){
+  const im=IMG[key];if(!im)return null;const iw=im.width,ih=im.height;
+  const zt=cfg.zt,tr=.7;let k=0,src,i0=0;
+  const st=cfg.steps;
+  if(t>=zt){k=eo(pr(t,zt,zt+tr));}
+  const full=[0,0,iw,ih];
+  let zs=st[0].src;
+  for(let i=0;i<st.length;i++){if(t>=st[i].t){i0=i}}
+  if(i0>0){const p=eo(pr(t,st[i0].t,st[i0].t+.8));const a0=st[i0-1].src,b0=st[i0].src;zs=a0.map((v,j)=>v+(b0[j]-v)*p)}
+  src=full.map((v,j)=>v+(zs[j]-v)*k);
+  const F=cfg.full,Z=cfg.zoom;const d=['x','y','w','h'].map(n=>F[n]+(Z[n]-F[n])*k);
+  return win(im,d[0],d[1],d[2],d[3],src,t,a,b,{rot:cfg.rot||.05,sweep:1});
+}
+
+function chatCfg(zt,steps){return {zt,steps,full:{x:270,y:385,w:540,h:717},zoom:{x:65,y:385,w:895,h:500}}}
+const SH=570*500/895;
+function chat(key,a,b,zt,y0,y1,t,hls,pls,n){
+  const steps=[{t:zt,src:[0,y0,570,SH]},{t:(zt+b)/2,src:[0,y1,570,SH]}];
+  const w=box(key,t,a,b,chatCfg(zt,steps));
+  if(!w)return;
+  const zk=pr(t,zt+.6,zt+.9);
+  hls.forEach(h=>{if(zk>0)hl(w,h[0],h[1],h[2],h[3],t,h[4],b,h[5])});
+  pls.forEach(p=>plaque(p[0],65,p[1],t,p[2],b,p[3],p[4]||36));
+  plaque(n+' из 9',960,R2,t,zt+.2,b,'#fff',30,'right');
+  if(t<zt+.1)stamp('СКРИН '+n+' ИЗ 9',540,350+60,t,a+.2,zt+.6,C.mint,0,34);
+}
+function backing(y0,y1){const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'rgba(10,4,16,0)');g.addColorStop(.25,'rgba(10,4,16,.78)');g.addColorStop(1,'rgba(10,4,16,.78)');ctx.fillStyle=g;ctx.fillRect(0,y0,W,y1-y0)}
+function glow(txt,x,y,size,col,al){T(txt,x,y,size,'rgba(0,0,0,.5)',900,al,-2);T(txt,x,y-3,size,col,900,al,-2)}
+function pop(t,a,d=.4){return eb(pr(t,a,a+d))}
+/* ---------- ОБЛОЖКА (0 – 3.2) ---------- */
+function Scover(t){
+  const k=pop(t,.05,.5);
+  ctx.save();ctx.globalAlpha=cl(pr(t,0,.3));
+  if(IMG.bgs){ctx.drawImage(IMG.bgs,0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(12,5,20,.78)');g.addColorStop(.5,'rgba(12,5,20,.7)');g.addColorStop(1,'rgba(12,5,20,.9)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  ctx.restore();
+  // верхняя плашка
+  ctx.save();ctx.globalAlpha=cl(k);rr(65,300,380,64,32);ctx.fillStyle=C.pink;ctx.fill();T('РЕАЛЬНЫЙ КЕЙС',92,344,34,'#fff',900,'left',2);ctx.restore();
+  glow('USA',65,560,230,C.white,'left');
+  glow('CALIFORNIA',65,680,112,C.amber,'left');
+  const k2=pop(t,.5);ctx.save();ctx.globalAlpha=cl(k2);
+  T('АВТОМАТИЗАЦИЯ БИЗНЕСА',65,790,66,'#fff',900,'left',-1);
+  T('НА ПРИМЕРЕ КЕЙСА',65,860,66,C.mint,900,'left',-1);
+  ctx.restore();
+  const k3=pop(t,.9);ctx.save();ctx.globalAlpha=cl(k3);
+  TL('Как клиника эстетической медицины перестала терять заявки и записывает клиентов 24/7',65,935,38,'#f0e6f7',700,'left',840,48);
+  ctx.restore();
+  const k4=pop(t,1.3);ctx.save();ctx.globalAlpha=cl(k4);
+  rr(65,1065,895,86,24);ctx.fillStyle='rgba(8,5,14,.7)';ctx.fill();
+  T('НИША',90,1100,24,C.pink,900,'left',2);T('MedSpa · Endosphères Therapy',90,1137,34,'#fff',800,'left');
+  T('ГЕО',640,1100,24,C.pink,900,'left',2);T('California, USA',640,1137,34,'#fff',800,'left');
+  ctx.restore();
+  const k5=pop(t,1.7);ctx.save();ctx.globalAlpha=cl(k5);
+  T('AI TEXT AGENT',65,1200,30,C.mint,900,'left',4);T('Fabrika Business',960,1200,26,'rgba(255,247,251,.75)',600,'right',1);
+  ctx.restore();
+}
+/* ---------- ХУК ---------- */
+function S1(t){
+  const a=K.hook;const u=t-a;
+  big(['ТЕЛЕФОН ЗВОНИТ,'],75,470,98,[C.white],t,a+.05);
+  big(['А У ВАС РУКИ ЗАНЯТЫ'],75,570,76,[C.amber],t,a+1.0);
+  const out=eo(pr(t,a+3.55,a+4.1));
+  phone(540-out*900,880,.7,t,1-out);
+  plaque('пропущенный звонок',960,660,t,a+.9,a+3.9,C.red,36,'right');
+  const k=eb(pr(t,a+3.7,a+4.2));if(k>0){ctx.save();ctx.translate(540,800);ctx.scale(k,k);ctx.globalAlpha=cl(k);
+   ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=40;rr(-430,-130,860,260,34);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';
+   ctx.fillStyle=C.red;rr(-430,-130,16,260,8);ctx.fill();
+   T('Клиент записался',-380,-30,60,'#1b0a26',900,'left');T('в другой салон ✓',-380,48,60,C.red,900,'left');
+   T('Вам не перезвонили вовремя',-380,100,34,'#6b5a7e',600,'left');ctx.restore()}
+}
+/* ---------- ЦИФРЫ РЫНКА ---------- */
+function statCard(y,big_,label,col,t,a){
+  const k=eb(pr(t,a,a+.5));if(k<=0)return;ctx.save();ctx.translate(65,y+105);ctx.scale(1,k);ctx.translate(0,-105);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=36;rr(0,0,895,210,30);ctx.fillStyle='rgba(12,5,20,.82)';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=4;ctx.strokeStyle=col;rr(0,0,895,210,30);ctx.stroke();
+  T(big_,40,130,120,col,900,'left',-3);
+  TL(label,40+TW(big_,120,900,-3)+30,95,36,'#fff',700,'left',895-80-TW(big_,120,900,-3)-30,44);
+  ctx.restore();
+}
+function S2(t){
+  const a=K.stats;
+  big(['РЫНОК США'],75,430,0.01,[C.white],t,a);
+  const v1=Math.round(62*eo(pr(t,8.06+OFF,8.9+OFF)));
+  const v2=Math.round(85*eo(pr(t,12.7+OFF,13.6+OFF)));
+  const v3=Math.round(465*eo(pr(t,19.08+OFF,20.4+OFF)));
+  statCard(425,v1+'%','клиентов, которые не дозвонились, уходят к конкурентам',C.red,t,A('в сша')+.9);
+  statCard(655,v2+'%','из них не перезванивают',C.amber,t,A('восемьдесят пять')-.1);
+  statCard(885,'$'+v3,'упущенной выручки на одну пропущенную заявку в MedSpa',C.pink,t,A('одна пропущенная')-.1);
+  plaque('оценки рынка США, не гарантия',960,370,t,a+.2,K.pains,'rgba(255,255,255,.14)',26,'right');
+}
+/* ---------- БОЛИ: каналы ---------- */
+function S3(t){
+  const a=K.pains;
+  if(t<a+1.1){const k=eb(pr(t,a,a+.3));ctx.save();ctx.translate(540,620);ctx.scale(k,k);ctx.rotate(-.05);T('ЗНАКОМО?',0,60,170,'rgba(0,0,0,.4)',900,'center',-4);T('ЗНАКОМО?',0,52,170,C.amber,900,'center',-4);ctx.restore()}
+  const ch=[['ig','Директ',A('директе'),'Сколько стоит?'],['wa','WhatsApp',A('whatsapp'),'Есть окно в пятницу?'],['fb','Facebook',A('facebook'),'Можно записаться на завтра?'],['tg','Telegram',A('telegram'),'Можно детям?']];
+  ch.forEach((c,i)=>{const y=400+i*165;const k=eb(pr(t,c[2]-.3,c[2]+.2));if(k<=0)return;
+    ctx.save();ctx.globalAlpha=cl(k);ctx.translate((1-k)*-300,0);
+    drawIcon(c[0],140,y+60,100,1);
+    const bh=bubble(c[3],220,y+8,560,'#fff','#1b0a26',t,c[2],34);
+    const n=Math.floor(cl((t-c[2])*2.2,0,9))+1;ctx.beginPath();ctx.arc(820,y+26,30,0,7);ctx.fillStyle=C.red;ctx.fill();T(String(n),820,y+38,34,'#fff',900,'center');
+    T(c[1],220,y+bh+38,28,C.grey,700,'left');ctx.restore()});
+  plaque('сообщения копятся',540,1070,t,A('telegram'),K.fear-2.4,C.red,38,'center');plaque('Хочу: чтобы клиенты записывались сами',540,1070,t,K.fear-2.3,K.fear-.1,C.mint,34,'center');
+}
+/* ---------- СТРАХ ---------- */
+function S4(t){
+  const a=K.fear;photo('o2',t-a,.6);
+  backing(700,1130);
+  big(['А ВДРУГ БОТ'],75,820,84,[C.white],t,a+.1);
+  big(['СКАЖЕТ КЛИЕНТУ'],75,910,84,[C.amber],t,a+.5);
+  const shake=t>A('глупость')?Math.sin(t*60)*6:0;ctx.save();ctx.translate(shake,0);big(['ГЛУПОСТЬ?'],75,1030,120,[C.red],t,a+1.3);ctx.restore();
+  plaque('главный страх владельца',540,395,t,a+.2,K.intro-.1,C.pink,36,'center');
+}
+/* ---------- ВВЕДЕНИЕ В КЕЙС ---------- */
+function S5(t){
+  const a=K.intro;
+  const w=box('site',t,a,K.c2-.1,{zt:a+3.6,steps:[{t:a+3.6,src:[330,140,840,469]}],full:{x:65,y:440,w:895,h:411},zoom:{x:164,y:385,w:752,h:420},rot:-.04});
+  if(w){plaque('Клиника эстетической медицины, California',65,830,t,A('клиника'),K.c2-.1,C.pink,32);plaque('Процедуры Endosphères Therapy',65,892,t,A('процедуры'),K.c2-.1,C.amber,32)}
+  const row=[['ig',180],['wa',330],['fb',480],['tg',630]];
+  const kr=pop(t,A('мы поставили'),.5);
+  if(kr>0&&t<K.c2){ctx.save();ctx.globalAlpha=cl(kr);rr(65,960,895,150,30);ctx.fillStyle='rgba(8,5,14,.8)';ctx.fill();ctx.restore();
+    row.forEach(([n,x],i)=>drawIcon(n,x,1035,84,cl(kr)));
+    ctx.save();ctx.globalAlpha=cl(kr);T('→',700,1058,60,C.mint,900,'center');ctx.restore();
+    const kv=pop(t,A('календарем'),.5);if(kv>0){drawIcon('va',820,1030,84,cl(kv))}
+    T('Instagram · WhatsApp · Facebook · Telegram',65+447,1030,0.01,'#fff',700,'center');
+  }
+  plaque('AI-агент + все мессенджеры + Vagaro',540,395,t,A('мы поставили'),K.c2-.1,C.mint,32,'center');
+}
+/* ---------- ЧАТЫ ---------- */
+function Sc2(t){
+  const a=K.c2,b=K.c1;
+  chat('c2',a,b,a+2.2,110,360,t,[[30,200,440,165,A('цены из'),C.amber]],[['Цены — из базы знаний',R1,A('цены из'),C.amber,34]],1);
+  const ln=A('на языке');if(t>=ln&&t<b)plaque('Отвечает на языке клиента — на любом',65,R2,t,ln,b,C.pink,30);
+}
+function Sc1(t){const a=K.c1,b=K.c3;
+  chat('c1',a,b,a+2.2,200,330,t,[[30,392,440,90,A('пятьдесят долларов'),C.amber],[30,585,440,75,A('возврат при'),C.mint]],[['Депозит: строго по правилам',R1,A('агент отвечает'),C.amber,34],['Возврат при отмене за 24+ часа',R2,A('возврат при'),C.mint,30]],2)}
+function Sc3(t){const a=K.c3,b=K.c4;
+  chat('c3',a,b,a+2.2,230,300,t,[[30,380,440,140,A('опоздание'),C.mint]],[['Правила клиники: опоздание, пакеты',R1,A('опоздание'),C.mint,32],['Чего не знает — передаёт команде',R2,A('чего не'),C.pink,30]],3)}
+function Sc4(t){const a=K.c4,b=K.c5;
+  chat('c4',a,b,a+2.2,120,230,t,[[30,150,440,150,A('агент дает'),C.amber]],[['Только факты, без выдумок',R1,A('агент дает'),C.amber,34],['Ссылки на результаты и отзывы',R2,A('ссылку на'),C.mint,30]],4)}
+function Sc5(t){const a=K.c5,b=K.c6;
+  chat('c5',a,b,a+2.2,115,255,t,[[30,125,440,90,A('график работы')+.6,C.mint],[30,235,440,85,A('скидка семь'),C.amber],[30,330,440,170,A('просит отзыв'),C.pink]],[['График и способы оплаты',R1,A('график работы')+.6,C.mint,34],['Zelle −7% · Venmo −5% · отзыв Yelp/Google',R2,A('скидка семь'),C.amber,28]],5)}
+function Sc6(t){const a=K.c6,b=K.vag;
+  chat('c6',a,b,a+2.2,200,400,t,[[30,335,440,50,A('присылает'),C.mint],[30,488,440,175,A('если клиенту'),C.pink]],[['Свободные окна → ссылка на запись',R1,A('проверяет'),C.mint,32],['17 лет: форма от родителей + команда',R2,A('если клиенту'),C.pink,30]],6)}
+function Svag(t){const a=K.vag,b=K.safe;
+  const w=box('vag',t,a,b,{zt:a+2.4,steps:[{t:a+2.4,src:[150,330,1000,559]}],full:{x:65,y:440,w:895,h:411},zoom:{x:65,y:385,w:895,h:500},rot:.04});
+  if(w){hl(w,160,590,1330,320,t,A('услуга дата')||a+4,b,C.mint);
+    plaque('Страница услуг Vagaro: услуга · дата · время · оплата',65,R1,t,a+2.6,b,C.mint,28);
+    plaque('7 из 9',960,R2,t,a+2.6,b,'#fff',30,'right')}
+  if(t<a+2.6)stamp('СКРИН 7 ИЗ 9 · VAGARO',540,410,t,a+.2,a+2.6,C.mint,0,34);
+}
+function Ssafe(t){const a=K.safe;photo('o1',t-a,.6);backing(760,1130);
+  const k=pop(t,a+.2);ctx.save();ctx.globalAlpha=cl(k);
+  T('Беременность?',75,860,84,'rgba(0,0,0,.4)',900,'left',-2);T('Беременность?',75,857,84,C.white,900,'left',-2);
+  T('Противопоказания?',75,950,76,C.amber,900,'left',-2);ctx.restore();
+  const k2=pop(t,A('агент сразу'),.5);ctx.save();ctx.globalAlpha=cl(k2);T('→ сразу живому менеджеру',75,1030,52,C.mint,900,'left',-1);ctx.restore();
+  plaque('Никаких медицинских советов',540,1075,t,A('никаких'),K.inside-.1,C.pink,34,'center');
+  plaque('8 из 9 · безопасность',960,395,t,a+.3,K.inside-.1,'#fff',28,'right');
+}
+function Sflow(t){const a=K.inside,b=K.num;
+  big(['ВНУТРИ — СЦЕНАРИИ'],75,450,60,[C.white],t,a+.05);
+  const m=A('маршрутизация'),r=A('напоминание'),o=A('просьба об');
+  let w=win(IMG.f1,215,490,610,560,[0,0,540,495],t,a+.2,m-.05,{rot:-.05,sweep:1});
+  if(w)plaque('Часть сценариев внутри',540,1075,t,a+.3,m-.1,C.pink,34,'center');
+  w=box('f3',t,m,r-.05,{zt:m+1.1,steps:[{t:m+1.1,src:[380,30,620,330]}],full:{x:65,y:500,w:895,h:403},zoom:{x:65,y:430,w:895,h:476},rot:.04});
+  if(w){hl(w,670,70,300,60,t,m+1.6,r-.1,C.amber);hl(w,670,205,200,50,t,m+1.9,r-.1,C.mint);plaque('Маршрутизация сообщений',540,1000,t,m+.1,r-.1,C.amber,36,'center')}
+  w=box('f2',t,r,o-.05,{zt:r+1.0,steps:[{t:r+1.0,src:[480,0,520,250]}],full:{x:65,y:500,w:895,h:183},zoom:{x:65,y:430,w:895,h:430},rot:-.03});
+  if(w){hl(w,650,40,170,50,t,r+1.5,o-.1,C.amber);plaque('Напоминание через 3 часа после визита',540,960,t,r+.2,o-.1,C.mint,34,'center')}
+  w=win(IMG.c5,65,500,895,471,[0,318,570,300],t,o,b-.05,{rot:.05,sweep:1});
+  if(w){hl(w,30,330,440,170,t,o+.2,b-.1,C.amber);plaque('Просьба об отзыве: Yelp и Google',540,1010,t,o+.1,b-.1,C.amber,32,'center');plaque('9 из 9 · сценарии',960,395,t,o,b-.1,'#fff',28,'right')}
+}
+/* ---------- ЦИФРЫ ВЫГОДЫ ---------- */
+function bigCard(y,h,tag,val,suf,sub,col,t,a){const k=eb(pr(t,a,a+.5));if(k<=0)return;ctx.save();ctx.translate(65,y+h/2);ctx.scale(1,k);ctx.translate(0,-h/2);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=36;rr(0,0,895,h,32);ctx.fillStyle='rgba(12,5,20,.84)';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=5;ctx.strokeStyle=col;rr(0,0,895,h,32);ctx.stroke();
+  T(tag,40,64,32,C.grey,800,'left');T(val,40,h-100,120,col,900,'left',-3);T(suf,40+TW(val,120,900,-3)+18,h-100,48,'#fff',800,'left');T(sub,40,h-34,30,C.grey,600,'left');ctx.restore()}
+function Snum(t){const a=K.num;
+  big(['ЦИФРЫ'],75,450,84,[C.white],t,a);
+  const ta=A('администратор в'),tb=A('агент около'),tl=A('это три'),tp=A('если агент'),td=A('это условный');
+  if(t<tl-.1){
+    bigCard(500,300,'АДМИНИСТРАТОР · California','≈ $'+fmt(Math.round(59538*eo(pr(t,ta+.5,ta+2.4)))),'/год','с налогами и льготами · уходит домой в 5 вечера',C.red,t,ta);
+    bigCard(830,300,'AI-АГЕНТ · 24/7 · все мессенджеры','≈ $'+Math.round(100*eo(pr(t,tb+.5,tb+1.6))),'/мес','работает ночью и в выходные',C.mint,t,tb);
+  } else if(t<tp-.1){
+    const k=pop(t,tl);ctx.save();ctx.globalAlpha=cl(k);
+    T('В ДЕНЬ',75,560,48,C.grey,800,'left',2);
+    ctx.fillStyle='rgba(255,255,255,.1)';rr(65,600,895,90,20);ctx.fill();
+    const w1=895*(3.33/5.5)*eo(pr(t,tl+.3,tl+1.5));ctx.fillStyle=C.mint;rr(65,600,w1,90,20);ctx.fill();T('AI-агент  $3,33',90,660,42,'#08331f',900,'left');
+    ctx.fillStyle='rgba(255,200,87,.85)';rr(65,720,895*eo(pr(t,tl+.6,tl+1.8)),90,20);ctx.fill();T('Латте в Калифорнии  $5,50',90,780,42,'#2a1a00',900,'left');
+    glow('ДЕШЕВЛЕ ЧАШКИ КОФЕ',75,950,64,C.white,'left');ctx.restore();
+  } else {
+    const k=pop(t,tp);ctx.save();ctx.globalAlpha=cl(k);
+    T('2 записи в неделю × $150',75,560,48,C.grey,800,'left');
+    T('+$'+fmt(Math.round(15600*eo(pr(t,tp+1.2,tp+3.2)))),75,780,170,C.mint,900,'left',-4);
+    T('выручки в год',75,860,56,'#fff',800,'left');
+    T('(выручка ≠ прибыль)',75,915,30,C.grey,600,'left');ctx.restore();
+    plaque('Условный расчёт · без гарантий',540,1010,t,td,K.cta-.1,C.amber,36,'center');
+  }
+}
+/* ---------- CTA ---------- */
+function Scta(t){const a=K.cta;photo('o3',t-a,.7);backing(760,1140);
+  big(['ХОТИТЕ ПРОВЕРИТЬ'],75,860,70,[C.white],t,a+.1);big(['НА ВАШЕМ БИЗНЕСЕ?'],75,940,70,[C.amber],t,a+.4);
+  const kw=A('слово');const kp=pop(t,kw,.5);const pul=1+.03*Math.sin(t*8);
+  if(t>=a+.8){ctx.save();ctx.translate(540,1045);const s=t>=kw?kp*pul:pop(t,a+.8,.4);ctx.scale(s,s);ctx.shadowColor='rgba(255,61,154,.8)';ctx.shadowBlur=40;rr(-420,-54,840,108,54);ctx.fillStyle=t>=kw?C.pink:'rgba(255,255,255,.18)';ctx.fill();ctx.shadowColor='transparent';
+    T('Напишите в директ: ДЕМО',0,20,50,'#fff',900,'center');ctx.restore()}
+  plaque('Ольга · Fabrika Business',540,395,t,a+.3,DUR,'rgba(8,5,14,.7)',30,'center');
+}
+
+/* ===================== v3 overrides ===================== */
+const EM='"Noto Color Emoji","Apple Color Emoji",sans-serif';
+window.__reg=[];
+function reg(type,x,y,w,h){window.__reg.push({type,x,y,w,h})}
+function emo(e,x,y,size){ctx.save();ctx.font=`${size}px ${EM}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(e,x,y);ctx.restore()}
+function sticker(e,x,y,size,t,a,b,rot=0){if(t<a||t>b+.3)return;const k=eb(pr(t,a,a+.4))*(1-pr(t,b,b+.3));if(k<=0)return;
+  ctx.save();ctx.translate(x,y+Math.sin((t-a)*3)*8);ctx.rotate(rot+Math.sin((t-a)*2.2)*.06);ctx.scale(k,k);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=26;ctx.shadowOffsetY=12;ctx.font=`${size}px ${EM}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(e,0,0);ctx.restore();
+  if(k>.95)reg('stk',x-size*.55,y-size*.55,size*1.1,size*1.1)}
+plaque=function(txt,x,y,t,a,b,col,size=40,al='left',icon){
+  if(t<a||t>b+.35)return;
+  const pin=eb(pr(t,a,a+.35)),pout=1-pr(t,b,b+.3);const k=Math.min(pin,pout);if(k<=0)return;
+  const tw=TW(txt,size,800)+(icon?size*1.35:0);const pw=tw+56,ph=size*1.9;
+  let px=x;if(al==='center')px=x-pw/2;if(al==='right')px=x-pw;
+  ctx.save();ctx.translate(px+pw/2,y+ph/2);ctx.scale(k,k);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=28;ctx.shadowOffsetY=10;
+  rr(-pw/2,-ph/2,pw,ph,ph/2);ctx.fillStyle=col;ctx.fill();ctx.shadowColor='transparent';
+  const dark=(col===C.amber||col===C.mint||col==='#fff');ctx.fillStyle=dark?'#1b0a26':'#fff';
+  let tx=-pw/2+28;if(icon){emo(icon,tx+size*.5,size*.04,size*.95);tx+=size*1.35}
+  T(txt,tx,size*.36,size,ctx.fillStyle,800);ctx.restore();
+  if(k>.95)reg('plq',px,y,pw,ph);
+};
+const _win=win;win=function(img,x,y,w,h,src,t,a,b,o){const r=_win(img,x,y,w,h,src,t,a,b,o);if(r&&t>a+.6&&t<b-.1)reg('win',x,y,w,h);return r};
+bg=function(t,mood){
+  ctx.fillStyle='#f4ece4';ctx.fillRect(0,0,W,H);
+  const im=IMG.bg;if(im){const z=1.05+.025*Math.sin(t*.15);ctx.save();ctx.translate(W/2+Math.sin(t*.2)*12,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()}
+  ctx.fillStyle='rgba(28,10,38,.26)';ctx.fillRect(0,0,W,H);
+};
+photo=function(k,t,shade){const im=IMG[k];if(!im)return;const z=1.07-.05*Math.min(1,t/5);ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore();
+  const g=ctx.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'rgba(16,6,24,0)');g.addColorStop(1,'rgba(16,6,24,'+(shade||.55)+')');ctx.fillStyle=g;ctx.fillRect(0,H*.5,W,H*.5);};
+let CURN=0;
+chrome=function(t){
+  ctx.save();ctx.globalAlpha=.95;
+  const lab=CURN?('КЕЙС · СКРИН '+CURN+'/9'):'КЕЙС';const w=TW(lab,28,900,1)+56;
+  rr(65,284,w,54,27);ctx.fillStyle='rgba(255,61,154,.95)';ctx.fill();T(lab,93,322,28,'#fff',900,'left',1);
+  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=10;T('Fabrika Business',960,322,28,'rgba(255,255,255,.92)',700,'right');ctx.shadowColor='transparent';
+  ctx.fillStyle='rgba(255,255,255,.28)';rr(65,352,895,6,3);ctx.fill();ctx.fillStyle=C.mint;rr(65,352,895*cl(t/DUR),6,3);ctx.fill();
+  ctx.restore();
+};
+function chat(key,a,b,zt,y0,y1,t,hls,pls,n){
+  CURN=n;
+  const steps=[{t:zt,src:[0,y0,570,SH]},{t:(zt+b)/2,src:[0,y1,570,SH]}];
+  const w=box(key,t,a,b,chatCfg(zt,steps));if(!w)return;
+  const zk=pr(t,zt+.6,zt+.9);
+  hls.forEach(h=>{if(zk>0)hl(w,h[0],h[1],h[2],h[3],t,h[4],b,h[5])});
+  pls.forEach(p=>plaque(p[0],65,p[1],t,Math.max(p[2],zt+.8),b,p[3],p[4]||34,'left',p[5]));
+}
+function fit(txt,maxW,wt=900,ls=-2){let s=200;while(s>20&&TW(txt,s,wt,ls)>maxW)s-=2;return s}
+function Scover(t){
+  ctx.save();ctx.globalAlpha=cl(pr(t,0,.3));
+  const im=IMG.bg;if(im){const z=1.04+.012*t;ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()}
+  const g=ctx.createRadialGradient(540,780,80,540,780,960);g.addColorStop(0,'rgba(24,8,34,.58)');g.addColorStop(1,'rgba(24,8,34,.2)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
+  const k1=pop(t,.05,.5);ctx.save();ctx.globalAlpha=cl(k1);ctx.translate(0,(1-k1)*30);
+  const s0=fit('КЕЙС',880,900,-4);glow('КЕЙС',540,490,Math.min(s0,190),C.white,'center');
+  T('USA · CALIFORNIA',540,578,64,C.amber,900,'center',5);ctx.restore();
+  const L=[['КАК КЛИНИКА','#fff',770],['ПЕРЕСТАЛА ТЕРЯТЬ','#fff',905],['КЛИЕНТОВ',C.mint,1040]];
+  L.forEach((l,i)=>{const k=pop(t,.35+i*.15,.5);if(k<=0)return;ctx.save();ctx.globalAlpha=cl(k);ctx.translate(0,(1-k)*40);const s=fit(l[0],860,900,-3);
+    T(l[0],540,l[2]+5,s,'rgba(0,0,0,.5)',900,'center',-3);T(l[0],540,l[2],s,l[1],900,'center',-3);ctx.restore()});
+  const kb=pop(t,1.1,.5);ctx.save();ctx.globalAlpha=cl(kb);
+  const t1='АВТОМАТИЗАЦИЯ БИЗНЕСА НА РЕАЛЬНОМ КЕЙСЕ';const sz=fit(t1,780,800,1);const pw=TW(t1,Math.min(sz,36),800,1)+70;
+  rr(540-pw/2,1110,pw,70,35);ctx.fillStyle='rgba(255,61,154,.95)';ctx.fill();T(t1,540,1156,Math.min(sz,36),'#fff',800,'center',1);ctx.restore();
+  const k5=pop(t,1.6);ctx.save();ctx.globalAlpha=cl(k5)*.9;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;T('ТЕКСТОВЫЙ AI-АГЕНТ  ·  Fabrika Business',540,1232,24,'#fff',700,'center',3);ctx.restore();
+}
+function S1(t){
+  const a=K.hook,m=A('мастер'),ad=A('администратор занят'),pv=A('пока вы'),cu=A('клиент уже');
+  if(t<m){
+    big(['ТЕЛЕФОН ЗВОНИТ,'],75,470,98,[C.white],t,a+.05);
+    big(['А РУКИ ЗАНЯТЫ'],75,570,88,[C.amber],t,A('руки')-.1);
+    phone(540,880,.66,t,1);
+  } else if(t<ad){
+    photo('hm',t-m,.35);const k=eb(pr(t,m,m+.3));ctx.save();ctx.globalAlpha=cl(k);phone(165,600,.34,t,1);ctx.restore();
+    plaque('Мастер занят с клиентом',540,400,t,m+.1,ad-.05,C.pink,34,'center','💆');
+  } else if(t<cu){
+    photo('ab',t-ad,.45);
+    plaque('Администратор занят у стойки',540,1040,t,ad+.1,cu-.05,C.amber,34,'center','🧑‍💼');
+    if(t>=pv)plaque('Звонок остался без ответа',540,970,t,pv,cu-.05,C.red,32,'center','📵');
+  } else {
+    photo('ca',t-cu,.5);
+    plaque('Не дозвонился',540,975,t,cu,K.stats-.05,C.red,34,'center','😡');
+    plaque('Ушёл к конкуренту',540,1050,t,cu+.5,K.stats-.05,'#fff',34,'center','🏃');
+  }
+}
+function statCard2(y,big_,label,col,t,a,e){
+  const k=eb(pr(t,a,a+.5));if(k<=0)return;ctx.save();ctx.translate(65,y+105);ctx.scale(1,k);ctx.translate(0,-105);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=36;rr(0,0,895,210,30);ctx.fillStyle='rgba(18,7,28,.86)';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=4;ctx.strokeStyle=col;rr(0,0,895,210,30);ctx.stroke();
+  const bw=TW(big_,120,900,-3);T(big_,40,130,120,col,900,'left',-3);
+  TL(label,40+bw+30,92,34,'#fff',700,'left',895-80-bw-30-96,42);emo(e,895-72,105,78);ctx.restore();
+}
+function S2(t){
+  const v1=Math.round(62*eo(pr(t,A('шестьдесят два'),A('шестьдесят два')+.9)));
+  const v2=Math.round(85*eo(pr(t,A('восемьдесят пять'),A('восемьдесят пять')+.9)));
+  const v3=Math.round(465*eo(pr(t,A('четыреста шестьдесят'),A('четыреста шестьдесят')+1.4)));
+  statCard2(425,v1+'%','клиентов, которые не дозвонились, уходят к конкурентам',C.red,t,A('в сша')+.9,'📵');
+  statCard2(655,v2+'%','из них не перезванивают',C.amber,t,A('восемьдесят пять')-.1,'🔕');
+  statCard2(885,'$'+v3,'упущенной выручки на одну пропущенную заявку',C.pink,t,A('одна пропущенная')-.1,'💵');
+}
+function S3(t){
+  const a=K.pains;
+  if(t<a+1.1){const k=eb(pr(t,a,a+.3));ctx.save();ctx.translate(540,620);ctx.scale(k,k);ctx.rotate(-.05);T('ЗНАКОМО?',0,60,170,'rgba(0,0,0,.4)',900,'center',-4);T('ЗНАКОМО?',0,52,170,C.amber,900,'center',-4);ctx.restore();sticker('😩',880,470,150,t,a+.2,a+1.1)}
+  const ch=[['ig','Директ',A('директе'),'Сколько стоит?'],['wa','WhatsApp',A('whatsapp'),'Есть окно в пятницу?'],['fb','Facebook',A('facebook'),'Можно записаться на завтра?'],['tg','Telegram',A('telegram'),'Можно детям?']];
+  ch.forEach((c,i)=>{const y=400+i*165;const k=eb(pr(t,c[2]-.3,c[2]+.2));if(k<=0)return;
+    ctx.save();ctx.globalAlpha=cl(k);ctx.translate((1-k)*-300,0);
+    drawIcon(c[0],140,y+60,100,1);
+    const bh=bubble(c[3],220,y+8,560,'#fff','#1b0a26',t,c[2],34);
+    const n=Math.floor(cl((t-c[2])*2.2,0,9))+1;ctx.beginPath();ctx.arc(820,y+26,30,0,7);ctx.fillStyle=C.red;ctx.fill();T(String(n),820,y+38,34,'#fff',900,'center');
+    T(c[1],220,y+bh+38,28,'#fff',700,'left');ctx.restore()});
+  plaque('Сообщения копятся',540,1040,t,A('telegram'),K.fear-.1,C.red,36,'center','📩');
+}
+function S4(t){
+  const a=K.fear;photo('o2',t-a,.6);backing(700,1130);
+  big(['А ХОЧЕТСЯ,'],75,820,84,[C.white],t,a+.1);
+  big(['ЧТОБЫ КЛИЕНТЫ'],75,915,84,[C.amber],t,a+.5);
+  big(['ЗАПИСЫВАЛИСЬ САМИ'],75,1010,76,[C.mint],t,a+1.3);
+}
+function S5(t){
+  const a=K.intro;
+  const w=box('site',t,a,K.c2-.1,{zt:a+3.6,steps:[{t:a+3.6,src:[330,140,840,469]}],full:{x:65,y:400,w:895,h:411},zoom:{x:164,y:385,w:752,h:420},rot:-.04});
+  if(w){plaque('Клиника эстетической медицины, California',65,832,t,A('клиника'),K.c2-.1,C.pink,30,'left','🏥');plaque('Процедуры Endosphères Therapy',65,900,t,A('эстетической'),K.c2-.1,C.amber,30,'left','🩺')}
+  const kr=pop(t,A('мы внедрили'),.5);
+  if(kr>0&&t<K.c2){ctx.save();ctx.globalAlpha=cl(kr);rr(65,985,895,130,30);ctx.fillStyle='rgba(18,7,28,.86)';ctx.fill();ctx.restore();
+    ctx.save();ctx.globalAlpha=cl(kr);emo('🤖',140,1050,84);ctx.restore();
+    [['ig',250],['wa',350],['fb',450],['tg',550]].forEach(([n,x])=>drawIcon(n,x,1050,72,cl(kr)));
+    ctx.save();ctx.globalAlpha=cl(kr);T('→',660,1072,54,C.mint,900,'center');ctx.restore();
+    const kv=pop(t,A('календарь'),.5);if(kv>0){drawIcon('va',770,1050,72,cl(kv));ctx.save();ctx.globalAlpha=cl(kv);emo('📅',865,1050,64);ctx.restore()}
+  }
+}
+function Sc2(t){const a=K.c2,b=K.c1;
+  chat('c2',a,b,a+2.2,110,360,t,[[30,200,440,165,A('цены из'),C.amber]],[['Цены — из базы знаний',R1,A('цены из'),C.amber,34,'💵']],1);
+  const ln=Math.max(A('мультиязычно'),a+3.0);if(t>=ln&&t<b)plaque('Мультиязычный: на языке клиента',65,R2,t,ln,b,C.pink,30,'left','🌍');
+}
+function Sc1(t){const a=K.c1,b=K.c3;
+  chat('c1',a,b,a+2.2,200,330,t,[[30,392,440,90,A('пятьдесят долларов'),C.amber],[30,585,440,75,A('возврат при'),C.mint]],[['Депозит: строго по правилам',R1,A('строго по'),C.amber,34,'💳'],['Возврат при отмене за 24+ часа',R2,A('возврат при'),C.mint,30,'↩️']],2)}
+function Sc3(t){const a=K.c3,b=K.c4;
+  chat('c3',a,b,a+2.2,230,300,t,[[30,380,440,140,A('опоздание'),C.mint]],[['Правила клиники: опоздание, пакеты',R1,A('опоздание'),C.mint,32,'📋'],['По настроенным сценариям — команде',R2,A('по настроенным'),C.pink,30,'👩‍💼']],3)}
+function Sc4(t){const a=K.c4,b=K.c5;
+  chat('c4',a,b,a+2.2,120,230,t,[[30,150,440,150,A('только факты'),C.amber]],[['Только факты, без выдумок',R1,A('только факты'),C.amber,34,'✅'],['Ссылки на результаты и отзывы',R2,A('результаты и'),C.mint,30,'⭐']],4)}
+function Sc5(t){const a=K.c5,b=K.c6;
+  chat('c5',a,b,a+2.2,115,255,t,[[30,125,440,90,A('график работы')+.6,C.mint],[30,235,440,85,A('скидка семь'),C.amber],[30,330,440,170,A('просит отзыв'),C.pink]],[['График и способы оплаты',R1,A('график работы')+.6,C.mint,34,'🕘'],['Zelle −7% · Venmo −5% · отзыв Yelp/Google',R2,A('скидка семь'),C.amber,28,'💳']],5)}
+function Sc6(t){const a=K.c6,b=K.vag;
+  chat('c6',a,b,a+2.2,200,400,t,[[30,335,440,50,A('присылает'),C.mint],[30,488,440,175,A('если клиенту'),C.pink]],[['Свободные окна → ссылка на запись',R1,A('проверяет'),C.mint,32,'📅'],['17 лет: форма от родителей + команда',R2,A('если клиенту'),C.pink,30,'📝']],6)}
+function Svag(t){const a=K.vag,b=K.safe;CURN=7;
+  const w=box('vag',t,a,b,{zt:a+2.4,steps:[{t:a+2.4,src:[150,330,1000,559]}],full:{x:65,y:440,w:895,h:411},zoom:{x:65,y:385,w:895,h:500},rot:.04});
+  if(w){hl(w,160,590,1330,320,t,A('услуга дата'),b,C.mint);
+    plaque('Vagaro: услуга · дата · время · оплата',65,R1,t,a+3.2,b,C.mint,30,'left','📅')}
+}
+function Ssafe(t){const a=K.safe;CURN=8;photo('o1',t-a,.6);backing(760,1130);
+  const k=pop(t,a+.2);ctx.save();ctx.globalAlpha=cl(k);
+  T('Беременность?',75,860,84,'rgba(0,0,0,.4)',900,'left',-2);T('Беременность?',75,857,84,C.white,900,'left',-2);
+  T('Противопоказания?',75,950,76,C.amber,900,'left',-2);ctx.restore();
+  const k2=pop(t,A('по настроенному'),.5);ctx.save();ctx.globalAlpha=cl(k2);T('→ команде, по сценарию',75,1035,52,C.mint,900,'left',-1);ctx.restore();
+  sticker('🤰',880,830,120,t,a+.3,K.inside-.1);sticker('🩺',880,980,110,t,A('противопоказаниях'),K.inside-.1);
+}
+function Sflow(t){const a=K.inside,b=K.num;CURN=9;
+  big(['ВНУТРИ — СЦЕНАРИИ'],75,450,60,[C.white],t,a+.05);
+  const m=A('маршрутизация'),r=A('напоминание'),o=A('просьба об');
+  let w=win(IMG.f1,215,490,610,560,[0,0,540,495],t,a+.2,m-.05,{rot:-.05,sweep:1});
+  if(w)plaque('Часть сценариев внутри',540,1055,t,a+.3,m-.1,C.pink,32,'center','🔀');
+  w=box('f3',t,m,r-.05,{zt:m+1.1,steps:[{t:m+1.1,src:[380,30,620,330]}],full:{x:65,y:500,w:895,h:403},zoom:{x:65,y:430,w:895,h:476},rot:.04});
+  if(w){hl(w,670,70,300,60,t,m+1.6,r-.1,C.amber);hl(w,670,205,200,50,t,m+1.9,r-.1,C.mint);plaque('Маршрутизация сообщений',540,980,t,m+.1,r-.1,C.amber,34,'center','🔀')}
+  w=box('f2',t,r,o-.05,{zt:r+1.0,steps:[{t:r+1.0,src:[480,0,520,250]}],full:{x:65,y:500,w:895,h:183},zoom:{x:65,y:430,w:895,h:430},rot:-.03});
+  if(w){hl(w,650,40,170,50,t,r+1.5,o-.1,C.amber);plaque('Напоминание через 3 часа после визита',540,960,t,r+.2,o-.1,C.mint,32,'center','🔔')}
+  w=win(IMG.c5,65,500,895,471,[0,318,570,300],t,o,b-.05,{rot:.05,sweep:1});
+  if(w){hl(w,30,330,440,170,t,o+.2,b-.1,C.amber);plaque('Просьба об отзыве: Yelp и Google',540,1010,t,o+.1,b-.1,C.amber,32,'center','⭐')}
+}
+function bigCard2(y,h,tag,val,suf,sub,col,t,a,e){const k=eb(pr(t,a,a+.5));if(k<=0)return;ctx.save();ctx.translate(65,y+h/2);ctx.scale(1,k);ctx.translate(0,-h/2);ctx.globalAlpha=cl(k);
+  ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=36;rr(0,0,895,h,32);ctx.fillStyle='rgba(18,7,28,.88)';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=5;ctx.strokeStyle=col;rr(0,0,895,h,32);ctx.stroke();
+  T(tag,40,64,30,C.grey,800,'left');T(val,40,h-100,118,col,900,'left',-3);T(suf,40+TW(val,118,900,-3)+18,h-100,48,'#fff',800,'left');T(sub,40,h-34,30,C.grey,600,'left');emo(e,895-80,80,86);ctx.restore()}
+function Snum(t){const a=K.num;
+  big(['ЦИФРЫ'],75,450,84,[C.white],t,a);
+  const ta=a,tb=A('агент около'),tl=A('это три'),tp=A('две дополнительные');
+  if(t<tl-.1){
+    bigCard2(500,300,'АДМИНИСТРАТОР · California','$'+fmt(Math.round(59538*eo(pr(t,ta+.5,ta+2.4)))),'/год','администратор в Калифорнии (от)',C.red,t,ta,'💰');
+    bigCard2(830,300,'AI-АГЕНТ · все мессенджеры','≈ $'+Math.round(100*eo(pr(t,tb+.3,tb+1.4))),'/мес','работает 24/7',C.mint,t,tb,'🤖');
+  } else if(t<tp-.1){
+    const k=pop(t,tl);ctx.save();ctx.globalAlpha=cl(k);
+    T('В ДЕНЬ',75,560,48,'#fff',800,'left',2);
+    ctx.fillStyle='rgba(255,255,255,.18)';rr(65,600,895,90,20);ctx.fill();
+    ctx.fillStyle=C.mint;rr(65,600,895*(3.33/5.5)*eo(pr(t,tl+.3,tl+1.5)),90,20);ctx.fill();T('AI-агент  $3,33',90,660,42,'#08331f',900,'left');
+    ctx.fillStyle='rgba(255,200,87,.95)';rr(65,720,895*eo(pr(t,tl+.6,tl+1.8)),90,20);ctx.fill();T('Латте в Калифорнии  $5,50',90,780,42,'#2a1a00',900,'left');
+    glow('ДЕШЕВЛЕ ЧАШКИ ЛАТТЕ',540,905,58,C.white,'center');ctx.restore();
+    sticker('☕',540,1030,170,t,A('чашки'),tp-.1);
+  } else {
+    const k=pop(t,tp);ctx.save();ctx.globalAlpha=cl(k);
+    T('2 записи в неделю × $150',75,560,48,'#fff',800,'left');
+    T('+$'+fmt(Math.round(15600*eo(pr(t,tp+1.2,tp+3.2)))),75,780,170,C.mint,900,'left',-4);
+    T('выручки в год',75,860,56,'#fff',800,'left');ctx.restore();
+    sticker('💰',860,505,150,t,tp+.5,K.cta-.1);
+  }
+}
+function Scta(t){const a=K.cta;photo('o3',t-a,.7);backing(760,1140);
+  big(['ХОТИТЕ ПРОВЕРИТЬ'],75,860,70,[C.white],t,a+.1);big(['НА ВАШЕМ БИЗНЕСЕ?'],75,940,70,[C.amber],t,a+.4);
+  const kw=A('слово');const kp=pop(t,kw,.5);const pul=1+.03*Math.sin(t*8);
+  if(t>=a+.8){ctx.save();ctx.translate(540,1045);const s=t>=kw?kp*pul:pop(t,a+.8,.4);ctx.scale(s,s);ctx.shadowColor='rgba(255,61,154,.8)';ctx.shadowBlur=40;rr(-420,-54,840,108,54);ctx.fillStyle=t>=kw?C.pink:'rgba(255,255,255,.18)';ctx.fill();ctx.shadowColor='transparent';
+    T('Напишите в директ: ДЕМО',0,20,50,'#fff',900,'center');ctx.restore()}
+}
+
+window.draw=function(t){
+  window.__rt=t;window.__reg=[];CURN=0;ctx.clearRect(0,0,W,H);
+  let cur='cover';for(const k of SC){if(t>=K[k])cur=k}
+  const red=(cur==='hook'||cur==='fear')?'red':'';
+  bg(t,red);
+  ({cover:Scover,hook:S1,stats:S2,pains:S3,fear:S4,intro:S5,c2:Sc2,c1:Sc1,c3:Sc3,c4:Sc4,c5:Sc5,c6:Sc6,vag:Svag,safe:Ssafe,inside:Sflow,num:Snum,cta:Scta})[cur](t);
+  if(cur!=='cover')chrome(t);
+  if(t>=OFF-.2){subs(t);reg('sub',65,1135,950,125)}
+  grain(t);
+  for(const c of window.CUTS){const d=t-c;if(c>0&&d>=0&&d<.18){ctx.fillStyle=`rgba(255,255,255,${.28*(1-d/.18)})`;ctx.fillRect(0,0,W,H)}}
+};
+window.DUR=DUR;
+</script></body></html>
