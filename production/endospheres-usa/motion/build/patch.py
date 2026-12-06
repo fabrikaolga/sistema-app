@@ -1,6 +1,7 @@
 import re,json,sys
 src=open('/home/user/sistema-app/production/endospheres-usa/motion/agent-review2.html',encoding='utf8').read()
 words=json.load(open('/tmp/claude-0/s/348687101602/scratchpad/v3/words3.json'))
+words=[w for w in words if not (9.3<w['s']<9.72 and w['w'] in ('В','США'))]
 DURV=float(sys.argv[1])  # voice duration
 OFF=3.2
 DUR=round(DURV+OFF+4.1,1)
@@ -28,7 +29,7 @@ rep("o3:'../assets/gen/olga-pose3-invite.jpg'","o3:'../assets/gen/pose-welcome.j
 rep("bg:'../assets/gen/bg-lobby.jpg'","bg:'../assets/gen/bg-lobby.jpg',hm:'../assets/gen/hands-master.jpg',ab:'../assets/gen/admin-busy.jpg',ca:'../assets/gen/client-angry.jpg'")
 # new K
 m=re.search(r"const K=\{.*?\};",src,re.S)
-newK="const K={cover:0,hook:OFF,stats:A('в сша'),pains:A('знакомо'),fear:A('а хочется'),intro:A('вот кейс'),c2:A('вот переписка'),c1:A('депозит и'),c3:A('правила клиники'),c4:A('на вопрос'),c5:A('график работы'),c6:A('запись агент'),vag:A('вот куда'),safe:A('а вопросы'),inside:A('а это часть'),num:A('администратор в'),cta:A('хотите проверить'),end:%s};"%(round(DURV+OFF+0.3,2))
+newK="const K={cover:0,hook:OFF,stats:A('шестьдесят два')-.3,pains:A('знакомо'),fear:A('а хочется'),intro:A('вот кейс'),c2:A('вот переписка'),c1:A('депозит и'),c3:A('правила клиники'),c4:A('на вопрос'),c5:A('график работы'),c6:A('запись агент'),vag:A('вот куда'),safe:A('а вопросы'),inside:A('а это часть'),num:A('администратор в'),cta:A('хотите проверить'),end:%s};"%(round(DURV+OFF+0.3,2))
 src=src[:m.start()]+newK+src[m.end():]
 # grain vignette lighter
 rep("v.addColorStop(1,'rgba(0,0,0,.55)')","v.addColorStop(1,'rgba(0,0,0,.28)')")
@@ -127,7 +128,7 @@ function S2(t){
   const v1=Math.round(62*eo(pr(t,A('шестьдесят два'),A('шестьдесят два')+.9)));
   const v2=Math.round(85*eo(pr(t,A('восемьдесят пять'),A('восемьдесят пять')+.9)));
   const v3=Math.round(465*eo(pr(t,A('четыреста шестьдесят'),A('четыреста шестьдесят')+1.4)));
-  statCard2(425,v1+'%','клиентов, которые не дозвонились, уходят к конкурентам',C.red,t,A('в сша')+.9,'📵');
+  statCard2(425,v1+'%','клиентов, которые не дозвонились, уходят к конкурентам',C.red,t,A('шестьдесят два')+.9,'📵');
   statCard2(655,v2+'%','из них не перезванивают',C.amber,t,A('восемьдесят пять')-.1,'🔕');
   statCard2(885,'$'+v3,'упущенной выручки на одну пропущенную заявку',C.pink,t,A('одна пропущенная')-.1,'💵');
 }
