@@ -573,21 +573,19 @@ bg=function(t,mood){
 function poster(t,mode){
   const im=IMG.bg;if(im){const z=1.04+.01*Math.min(t,6);ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()}
   const g=ctx.createRadialGradient(540,800,60,540,800,980);g.addColorStop(0,'rgba(20,6,30,.74)');g.addColorStop(.7,'rgba(20,6,30,.5)');g.addColorStop(1,'rgba(20,6,30,.3)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.strokeStyle='rgba(232,194,122,.75)';ctx.lineWidth=3;rr(34,250,W-68,1000,36);ctx.stroke();ctx.restore();
-  glow('КЕЙС',540,440,190,'#fff','center');
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;T('USA · CALIFORNIA',540,528,60,'#FFD27A',900,'center',5);ctx.restore();
-  const L=[['КАК КЛИНИКА','#fff',790],['ПЕРЕСТАЛА ТЕРЯТЬ','#fff',925],['КЛИЕНТОВ','#5CF2B0',1060]];
-  L.forEach(l=>{const s=fit(l[0],860,900,-3);T(l[0],540,l[2]+6,s,'rgba(0,0,0,.6)',900,'center',-3);T(l[0],540,l[2],s,l[1],900,'center',-3)});
+  glow('КЕЙС',540,400,170,'#fff','center');
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;T('USA · CALIFORNIA',540,520,52,'#FFD27A',900,'center',5);ctx.restore();
+  {const pu=1+.02*Math.sin(t*4);ctx.save();ctx.translate(540,720);ctx.scale(pu,pu);ctx.shadowColor='rgba(92,242,176,.85)';ctx.shadowBlur=36;T('AI MANAGER',0,0,100,'#5CF2B0',900,'center',2);ctx.shadowColor='transparent';ctx.restore();}
+  const L=[['КАК КЛИНИКА','#fff',930],['ПЕРЕСТАЛА ТЕРЯТЬ','#fff',1050],['КЛИЕНТОВ','#5CF2B0',1170]];
+  L.forEach(l=>{const s=Math.min(fit(l[0],800,900,-3),104);T(l[0],540,l[2]+5,s,'rgba(0,0,0,.6)',900,'center',-3);T(l[0],540,l[2],s,l[1],900,'center',-3)});
   if(mode==='start'){
-    const t1='АВТОМАТИЗАЦИЯ БИЗНЕСА НА РЕАЛЬНОМ КЕЙСЕ';const sz=Math.min(fit(t1,780,800,1),36);const pw=TW(t1,sz,800,1)+70;
-    rr(540-pw/2,1118,pw,70,35);ctx.fillStyle='#FF3D9A';ctx.fill();T(t1,540,1164,sz,'#fff',800,'center',1);
+    const t1='АВТОМАТИЗАЦИЯ БИЗНЕСА';const sz=Math.min(fit(t1,780,900,1),50);const pw=TW(t1,sz,900,1)+90;
+    rr(540-pw/2,1330,pw,96,48);ctx.fillStyle='#FF3D9A';ctx.fill();T(t1,540,1330+48+sz*.35,sz,'#fff',900,'center',1);
   } else {
-    const pul=1+.02*Math.sin(t*6);ctx.save();ctx.translate(540,1150);ctx.scale(pul,pul);ctx.shadowColor='rgba(255,61,154,.7)';ctx.shadowBlur=36;rr(-400,-52,800,104,52);ctx.fillStyle='#FF3D9A';ctx.fill();ctx.shadowColor='transparent';T('Напишите в директ: ДЕМО',0,18,46,'#fff',900,'center');ctx.restore();
-    T('автоматизация бизнеса на реальном кейсе',540,1220,24,'rgba(255,255,255,.85)',700,'center',1);
+    const pul=1+.02*Math.sin(t*6);ctx.save();ctx.translate(540,1378);ctx.scale(pul,pul);ctx.shadowColor='rgba(255,61,154,.7)';ctx.shadowBlur=36;rr(-410,-56,820,112,56);ctx.fillStyle='#FF3D9A';ctx.fill();ctx.shadowColor='transparent';T('Напишите в директ: ДЕМО',0,18,48,'#fff',900,'center');ctx.restore();
+    T('АВТОМАТИЗАЦИЯ БИЗНЕСА',540,1492,42,'#fff',900,'center',2);
   }
-  {const pu=1+.025*Math.sin(t*4);ctx.save();ctx.translate(540,625);ctx.scale(pu,pu);ctx.shadowColor='rgba(92,242,176,.85)';ctx.shadowBlur=40;T('TEXT AI MANAGER',0,22,84,'#5CF2B0',900,'center',1);ctx.shadowColor='transparent';ctx.restore();}
-  T('Fabrika Business',540,mode==='start'?1236:1262,26,'rgba(255,255,255,.9)',700,'center',2);
-  for(let i=0;i<6;i++){const e=['🤖','💬','📅','💵','⭐','📈'][i];const an=t*(.5+i*.07)+i*1.05;const x=(i%2?1048:32),y=720+Math.sin(an*1.1+i)*440;emo(e,x,y,44+6*Math.sin(t*3+i));}
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;T('FABRIKA BUSINESS AI',540,mode==='start'?1540:1590,46,'#FFD27A',900,'center',4);ctx.restore();
 }
 
 // ---- ambient motion icons
