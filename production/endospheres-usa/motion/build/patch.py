@@ -3,7 +3,7 @@ src=open('/home/user/sistema-app/production/endospheres-usa/motion/agent-review2
 words=json.load(open('/tmp/claude-0/s/348687101602/scratchpad/v3/words3.json'))
 DURV=float(sys.argv[1])  # voice duration
 OFF=3.2
-DUR=round(DURV+OFF+0.9,1)
+DUR=round(DURV+OFF+4.1,1)
 def rep(old,new,cnt=1):
     global src
     assert src.count(old)>=1,('missing',old[:70])
@@ -16,16 +16,19 @@ m=re.search(r"const WORDS0=\[.*?\];",src,re.S)
 src=src[:m.start()]+"const WORDS0="+json.dumps(words,ensure_ascii=False)+";"+src[m.end():]
 rep("<title>Кейс: AI-агент для медспа — обзор по реальным скринам</title>","<title>Кейс: AI текстовый агент для медспа (California)</title>")
 # --- images
-rep("bg:'../assets/gen/bg-dark.jpg'","bg:'../assets/gen/bg-clinic-bright.jpg'") if "bg:'../assets/gen/bg-dark.jpg'" in src else None
+rep("bg:'../assets/gen/bg-dark.jpg'","bg:'../assets/gen/bg-lobby.jpg'") if "bg:'../assets/gen/bg-dark.jpg'" in src else None
 open('/tmp/claude-0/s/348687101602/scratchpad/v3/stage.html','w',encoding='utf8').write(src)
 print('ok',DUR)
 
 # ---------- v3 modifications ----------
 src=open('/tmp/claude-0/s/348687101602/scratchpad/v3/stage.html',encoding='utf8').read()
-rep("bg:'../assets/gen/bg-clinic-bright.jpg'","bg:'../assets/gen/bg-clinic-bright.jpg',hm:'../assets/gen/hands-master.jpg',ab:'../assets/gen/admin-busy.jpg',ca:'../assets/gen/client-angry.jpg'")
+rep("o1:'../assets/gen/olga-pose1-confident.jpg'","o1:'../assets/gen/pres-walk.jpg'")
+rep("o2:'../assets/gen/olga-pose2-phone.jpg'","o2:'../assets/gen/pres-walk.jpg'")
+rep("o3:'../assets/gen/olga-pose3-invite.jpg'","o3:'../assets/gen/pres-walk.jpg'")
+rep("bg:'../assets/gen/bg-lobby.jpg'","bg:'../assets/gen/bg-lobby.jpg',hm:'../assets/gen/hands-master.jpg',ab:'../assets/gen/admin-busy.jpg',ca:'../assets/gen/client-angry.jpg'")
 # new K
 m=re.search(r"const K=\{.*?\};",src,re.S)
-newK="const K={cover:0,hook:OFF,stats:A('в сша'),pains:A('знакомо'),fear:A('а хочется'),intro:A('вот кейс'),c2:A('вот переписка'),c1:A('депозит и'),c3:A('правила клиники'),c4:A('на вопрос'),c5:A('график работы'),c6:A('запись агент'),vag:A('вот куда'),safe:A('а вопросы'),inside:A('а это часть'),num:A('администратор в'),cta:A('хотите проверить')};"
+newK="const K={cover:0,hook:OFF,stats:A('в сша'),pains:A('знакомо'),fear:A('а хочется'),intro:A('вот кейс'),c2:A('вот переписка'),c1:A('депозит и'),c3:A('правила клиники'),c4:A('на вопрос'),c5:A('график работы'),c6:A('запись агент'),vag:A('вот куда'),safe:A('а вопросы'),inside:A('а это часть'),num:A('администратор в'),cta:A('хотите проверить'),end:%s};"%(round(DURV+OFF+0.3,2))
 src=src[:m.start()]+newK+src[m.end():]
 # grain vignette lighter
 rep("v.addColorStop(1,'rgba(0,0,0,.55)')","v.addColorStop(1,'rgba(0,0,0,.28)')")
@@ -228,8 +231,61 @@ function Scta(t){const a=K.cta;photo('o3',t-a,.7);backing(760,1140);
     T('Напишите в директ: ДЕМО',0,20,50,'#fff',900,'center');ctx.restore()}
 }
 """
-rep("window.draw=function(t){",OV+"\nwindow.draw=function(t){")
+
+OV2=r"""
+/* ===================== v4: контраст + рекламный макет ===================== */
+bg=function(t,mood){
+  ctx.fillStyle='#0e0816';ctx.fillRect(0,0,W,H);
+  const im=IMG.bg;if(im){const z=1.05+.025*Math.sin(t*.15);ctx.save();ctx.translate(W/2+Math.sin(t*.2)*12,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()}
+  ctx.fillStyle='rgba(14,6,24,.66)';ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,6,24,.35)');g.addColorStop(.5,'rgba(14,6,24,0)');g.addColorStop(1,'rgba(14,6,24,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+};
+function poster(t,mode){
+  const im=IMG.bg;if(im){const z=1.04+.01*Math.min(t,6);ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()}
+  const g=ctx.createRadialGradient(540,800,60,540,800,980);g.addColorStop(0,'rgba(20,6,30,.74)');g.addColorStop(.7,'rgba(20,6,30,.5)');g.addColorStop(1,'rgba(20,6,30,.3)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.strokeStyle='rgba(232,194,122,.75)';ctx.lineWidth=3;rr(34,250,W-68,1000,36);ctx.stroke();ctx.restore();
+  glow('КЕЙС',540,500,190,'#fff','center');
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;T('USA · CALIFORNIA',540,590,64,'#FFD27A',900,'center',5);ctx.restore();
+  const L=[['КАК КЛИНИКА','#fff',790],['ПЕРЕСТАЛА ТЕРЯТЬ','#fff',925],['КЛИЕНТОВ','#5CF2B0',1060]];
+  L.forEach(l=>{const s=fit(l[0],860,900,-3);T(l[0],540,l[2]+6,s,'rgba(0,0,0,.6)',900,'center',-3);T(l[0],540,l[2],s,l[1],900,'center',-3)});
+  if(mode==='start'){
+    const t1='АВТОМАТИЗАЦИЯ БИЗНЕСА НА РЕАЛЬНОМ КЕЙСЕ';const sz=Math.min(fit(t1,780,800,1),36);const pw=TW(t1,sz,800,1)+70;
+    rr(540-pw/2,1118,pw,70,35);ctx.fillStyle='#FF3D9A';ctx.fill();T(t1,540,1164,sz,'#fff',800,'center',1);
+  } else {
+    const pul=1+.02*Math.sin(t*6);ctx.save();ctx.translate(540,1150);ctx.scale(pul,pul);ctx.shadowColor='rgba(255,61,154,.7)';ctx.shadowBlur=36;rr(-400,-52,800,104,52);ctx.fillStyle='#FF3D9A';ctx.fill();ctx.shadowColor='transparent';T('Напишите в директ: ДЕМО',0,18,46,'#fff',900,'center');ctx.restore();
+    T('автоматизация бизнеса на реальном кейсе',540,1220,24,'rgba(255,255,255,.85)',700,'center',1);
+  }
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=12;T('ТЕКСТОВЫЙ AI-АГЕНТ  ·  Fabrika Business',540,mode==='start'?1236:1262,24,'#fff',700,'center',3);ctx.restore();
+}
+function Scover(t){poster(t,'start')}
+function Send(t){poster(t,'end')}
+photo=function(k,t,shade,flip){const im=IMG[k];if(!im)return;const z=1.07-.05*Math.min(1,t/5);ctx.save();ctx.translate(W/2,H/2);if(flip)ctx.scale(-1,1);ctx.scale(z,z);ctx.drawImage(im,-W/2,-H/2,W,H);ctx.restore()};
+function panel(y0,y1,a=.86){const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'rgba(14,6,24,0)');g.addColorStop(.18,'rgba(14,6,24,'+a+')');g.addColorStop(1,'rgba(14,6,24,'+a+')');ctx.fillStyle=g;ctx.fillRect(0,y0,W,y1-y0)}
+function S4(t){
+  const a=K.fear;photo('o2',t-a);panel(840,1130);
+  big(['А ХОЧЕТСЯ,'],75,925,66,['#fff'],t,a+.1);
+  big(['ЧТОБЫ КЛИЕНТЫ'],75,1000,66,['#FFD27A'],t,a+.5);
+  big(['ЗАПИСЫВАЛИСЬ САМИ'],75,1075,62,['#5CF2B0'],t,a+1.3);
+}
+function Ssafe(t){const a=K.safe;CURN=8;photo('o1',t-a,0,true);panel(780,1130);
+  const k=pop(t,a+.2);ctx.save();ctx.globalAlpha=cl(k);
+  T('Беременность?',75,900,70,'#fff',900,'left',-2);T('Противопоказания?',75,980,64,'#FFD27A',900,'left',-2);ctx.restore();
+  const k2=pop(t,A('по настроенному'),.5);ctx.save();ctx.globalAlpha=cl(k2);T('→ команде, по сценарию',75,1060,46,'#5CF2B0',900,'left',-1);ctx.restore();
+  sticker('🤰',880,880,110,t,a+.3,K.inside-.1);sticker('🩺',880,1010,100,t,A('противопоказаниях'),K.inside-.1);
+}
+function Scta(t){const a=K.cta;photo('o3',t-a);panel(850,1260,.9);
+  big(['ХОТИТЕ ПРОВЕРИТЬ'],75,960,64,['#fff'],t,a+.1);big(['НА ВАШЕМ БИЗНЕСЕ?'],75,1035,64,['#FFD27A'],t,a+.4);
+  const kw=A('слово');const kp=pop(t,kw,.5);const pul=1+.03*Math.sin(t*8);
+  if(t>=a+.8){ctx.save();ctx.translate(540,1150);const s=t>=kw?kp*pul:pop(t,a+.8,.4);ctx.scale(s,s);ctx.shadowColor='rgba(255,61,154,.8)';ctx.shadowBlur=40;rr(-420,-50,840,100,50);ctx.fillStyle='#FF3D9A';ctx.fill();ctx.shadowColor='transparent';
+    T('Напишите в директ: ДЕМО',0,18,48,'#fff',900,'center');ctx.restore()}
+}
+"""
+
+rep("window.draw=function(t){",OV+OV2+"\nwindow.draw=function(t){")
 rep("window.__rt=t;ctx.clearRect(0,0,W,H);","window.__rt=t;window.__reg=[];CURN=0;ctx.clearRect(0,0,W,H);")
-rep("if(t>=OFF-.2)subs(t);","if(t>=OFF-.2){subs(t);reg('sub',65,1135,950,125)}")
+rep("if(t>=OFF-.2)subs(t);","if(t>=OFF-.2&&cur!=='end'&&cur!=='cta'){subs(t);reg('sub',65,1135,950,125)}")
+rep("if(cur!=='cover')chrome(t);","if(cur!=='cover'&&cur!=='end')chrome(t);")
+rep("const SC=['cover','hook','stats','pains','fear','intro','c2','c1','c3','c4','c5','c6','vag','safe','inside','num','cta'];","const SC=['cover','hook','stats','pains','fear','intro','c2','c1','c3','c4','c5','c6','vag','safe','inside','num','cta','end'];")
+rep("cta:Scta})[cur](t);","cta:Scta,end:Send})[cur](t);")
 open('/home/user/sistema-app/production/endospheres-usa/motion/agent-review3.html','w',encoding='utf8').write(src)
 print('written')
