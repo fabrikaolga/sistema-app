@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;background:transparent"><canvas id="c" width="720" height="1280"></canvas><script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');const F='"DejaVu Sans",Arial,sans-serif';
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function T(s,x,y,sz,col){ctx.font=`bold ${sz}px ${F}`;ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(s,x,y)}
+window.draw=function(k){ctx.clearRect(0,0,720,1280);
+ if(k=='plaque'){rr(36,56,648,72,12);ctx.fillStyle='#0c1226';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#E8742A';rr(38,58,644,68,12);ctx.stroke();T('WRITE US IN DIRECT',360,105,30,'#fff')}
+ if(k=='sub1'||k=='sub2'){rr(36,960,648,122,14);ctx.fillStyle='#0c1226';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#2c4f9e';ctx.stroke();T('Write us in Direct —',360,1010,27,'#FFC21A');if(k=='sub2')T('get our 3-minute mini-brief',360,1054,27,'#fff')}
+ if(k=='banner'){rr(56,1110,608,76,38);ctx.fillStyle='#2F6BFF';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#FFC21A';ctx.stroke();T('>>> FILL THE FORM · FREE DEMO <<<',360,1158,28,'#fff')}}
+window.READY=1</script></body></html>

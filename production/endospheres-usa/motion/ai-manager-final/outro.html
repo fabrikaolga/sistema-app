@@ -120,10 +120,10 @@ function draw(t){
 
   /* ===== CTA block ===== */
   {const k=eo(pr(t,.9,1.5));ctx.save();ctx.globalAlpha=k;ctx.translate(0,(1-k)*26);ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;
-   T('Напишите в Директ слово',W/2,1060,40,'#FFD27A',900,'center',0);ctx.restore()}
+   T('Заполните форму',W/2,1060,44,'#FFD27A',900,'center',0);ctx.restore()}
   {const k=eb(pr(t,1.4,2.0));if(k>0){ctx.save();ctx.translate(W/2,1136);const pu=1+.03*Math.sin(t*5);ctx.scale(k*pu,k*pu);ctx.shadowColor='rgba(255,138,40,.85)';ctx.shadowBlur=34;
-    const gr=ctx.createLinearGradient(-250,0,250,0);gr.addColorStop(0,'#FF8A28');gr.addColorStop(1,'#FF3D9A');rr(-250,-44,500,88,44);ctx.fillStyle=gr;ctx.fill();ctx.shadowColor='transparent';T('SYSTEM  →',0,21,58,'#fff',900,'center',2);ctx.restore()}}
-  {const k=eo(pr(t,2.1,2.7));ctx.globalAlpha=k;T('Бриф и демо · AI agent от $600',W/2,1214,30,'#ffffff',800,'center',0);ctx.globalAlpha=1}
+    const gr=ctx.createLinearGradient(-250,0,250,0);gr.addColorStop(0,'#FF8A28');gr.addColorStop(1,'#FF3D9A');rr(-250,-44,500,88,44);ctx.fillStyle=gr;ctx.fill();ctx.shadowColor='transparent';T('ЛИД-ФОРМА  →',0,19,52,'#fff',900,'center',2);ctx.restore()}}
+  {const k=eo(pr(t,2.1,2.7));ctx.globalAlpha=k;T('для демо-версии вашего агента и интеграций',W/2,1214,28,'#ffffff',800,'center',0);ctx.globalAlpha=1}
   {const k=eo(pr(t,2.5,3.0));ctx.globalAlpha=k;T('FABRIKA BUSINESS AI',W/2,1262,22,'#FFD27A',900,'center',5);ctx.globalAlpha=1}
   // sparkles
   for(let i=0;i<14;i++){const ph=(t*.35+i*.173)%1;const x=(i*97)%W+Math.sin(t+i)*20,y=H-ph*H;ctx.globalAlpha=.5*Math.sin(ph*Math.PI);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,7);ctx.fill();ctx.globalAlpha=1}
