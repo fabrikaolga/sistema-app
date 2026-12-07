@@ -118,13 +118,6 @@ function draw(t){
   chip('TEXT AGENT',AX[0],626,t,1.5,'#5CF2B0');
   chip('VOICE AGENT',AX[1],626,t,1.75,'#ff5db1');
 
-  /* ===== icons: figure-8 around both agents ===== */
-  const cx=360,cy=800,a=300;
-  ORDER.forEach((nm,i)=>{const al=eo(pr(t,1.4+i*.1,1.9+i*.1));if(al<=0)return;
-    const th=(t*.62+i/ORDER.length)*Math.PI*2;const d=1+Math.sin(th)*Math.sin(th);
-    const x=cx+a*Math.cos(th)/d,y=cy+a*1.05*Math.sin(th)*Math.cos(th)/d;
-    const depth=.86+.22*Math.sin(th*1+1.2);icon(nm,x,y,29*depth,al,Math.sin(t*2+i)*.12)});
-
   /* ===== bottom block ===== */
   {const k=eo(pr(t,1.9,2.5));ctx.save();ctx.globalAlpha=k;ctx.translate(0,(1-k)*26);
    ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;
