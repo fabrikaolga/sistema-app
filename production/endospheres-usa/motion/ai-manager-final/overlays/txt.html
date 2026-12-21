@@ -8,13 +8,13 @@ function TW(s,size,wt,ls){ctx.font=`${wt} ${size}px ${FONT}`;ctx.letterSpacing=l
 function panel(x,y,w,h,col){ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=24;rr(x,y,w,h,26);ctx.fillStyle='rgba(8,12,34,.84)';ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=2.5;ctx.strokeStyle=col;rr(x,y,w,h,26);ctx.stroke();ctx.restore()}
 function chip(txt,x,y,k,col){if(k<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(k,k);const w=TW(txt,24,900,2)+36;rr(-w/2,-22,w,44,22);ctx.fillStyle='rgba(10,14,34,.95)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=col;ctx.stroke();T(txt,0,8,24,'#fff',900,'center',2);ctx.restore()}
 function start(t){
- let a=pr(t,.05,.3)*(1-pr(t,1.82,2.0));
- if(a>0){ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-eo(pr(t,.05,.5)))*30);panel(24,540,672,372,'rgba(92,242,176,.6)');
-  {const k=eb(pr(t,.15,.7));ctx.save();ctx.translate(W/2,626);ctx.scale(k,k);const gg=ctx.createLinearGradient(-280,-80,280,10);gg.addColorStop(0,'#fff');gg.addColorStop(.5,'#9bffd8');gg.addColorStop(1,'#5CF2B0');ctx.shadowColor='rgba(92,242,176,.8)';ctx.shadowBlur=26;T('AI MANAGER',0,0,92,gg,900,'center',1);ctx.restore()}
-  ctx.save();ctx.globalAlpha=a*eo(pr(t,.5,.9));T('ведёт клиента системно',W/2,676,38,'#fff',800);ctx.restore();
-  chip('TEXT AGENT',185,734,eb(pr(t,.7,1.1)),'#5CF2B0');chip('VOICE AGENT',535,734,eb(pr(t,.85,1.25)),'#ff5db1');
-  ctx.save();ctx.globalAlpha=a*eo(pr(t,1.0,1.4));T('От заявки до оплаты и после —',W/2,796,30,'#FFD27A',900);T('минимум рутины',W/2,850,52,'#fff',900,'center',-1);ctx.restore();
-  ctx.save();ctx.globalAlpha=a*eo(pr(t,1.4,1.8));T('FABRIKA BUSINESS AI',W/2,890,17,'#FFD27A',900,'center',5);ctx.restore();ctx.restore()}
+ const u=Math.max(t,1.9);let a=1-pr(t,1.82,2.0);
+ if(a>0){ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-eo(pr(u,.05,.5)))*30);panel(24,540,672,372,'rgba(92,242,176,.6)');
+  {const k=eb(pr(u,.15,.7));ctx.save();ctx.translate(W/2,626);ctx.scale(k,k);const gg=ctx.createLinearGradient(-280,-80,280,10);gg.addColorStop(0,'#fff');gg.addColorStop(.5,'#9bffd8');gg.addColorStop(1,'#5CF2B0');ctx.shadowColor='rgba(92,242,176,.8)';ctx.shadowBlur=26;T('AI MANAGER',0,0,92,gg,900,'center',1);ctx.restore()}
+  ctx.save();ctx.globalAlpha=a*eo(pr(u,.5,.9));T('ведёт клиента системно',W/2,676,38,'#fff',800);ctx.restore();
+  chip('TEXT AGENT',185,734,eb(pr(u,.7,1.1)),'#5CF2B0');chip('VOICE AGENT',535,734,eb(pr(u,.85,1.25)),'#ff5db1');
+  ctx.save();ctx.globalAlpha=a*eo(pr(u,1.0,1.4));T('От заявки до оплаты и после —',W/2,796,30,'#FFD27A',900);T('минимум рутины',W/2,850,52,'#fff',900,'center',-1);ctx.restore();
+  ctx.save();ctx.globalAlpha=a*eo(pr(u,1.4,1.8));T('FABRIKA BUSINESS AI',W/2,890,17,'#FFD27A',900,'center',5);ctx.restore();ctx.restore()}
  let b=pr(t,2.1,2.5)*(1-pr(t,5.7,6.0));
  if(b>0){ctx.save();ctx.globalAlpha=b;panel(24,898,672,54,'rgba(92,242,176,.6)');
   const s1='AI MANAGER',s2='  ·  минимум рутины',w1=TW(s1,23,900,1),w2=TW(s2,23,800,0),x0=W/2-(w1+w2)/2;
