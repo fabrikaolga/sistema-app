@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=1080,H=1920;
+const F='Inter, "DejaVu Sans", sans-serif';
+const GOLD='#F2E27D',CORAL='#FF6F61',MOSS='#6CC24A',GRAPH='#25282D',WHITE='#fff';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const eo=t=>1-Math.pow(1-cl(t),3);const pr=(t,a,b)=>cl((t-a)/(b-a));
+const names=['01_night_phone','02_nails','03_barber','04_medspa','05_contractor','06_realtor','07_owner_desk','08_phone_hand','09_dentist','10_lawyer','11_auto','12_cleaning','13_movers','14_tax','15_tutor'];
+const IM={};let loaded=0;names.forEach(n=>{const i=new Image();i.onload=()=>loaded++;i.src='g/'+n+'.jpg';IM[n]=i});
+window.ready=()=>loaded===names.length;
+function RR(px,py,w,h,r,fill,stroke,a=1,lw=4){x.save();x.globalAlpha=a;x.beginPath();x.roundRect(px,py,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.lineWidth=lw;x.strokeStyle=stroke;x.stroke()}x.restore()}
+function T(s,px,py,size,col,w=900,al='center',a=1,sh=true,stroke=null){x.save();x.globalAlpha=a;x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';
+ if(stroke){x.lineJoin='round';x.lineWidth=stroke;x.strokeStyle='rgba(10,10,12,.9)';x.strokeText(s,px,py)}
+ if(sh){x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=22;x.shadowOffsetY=5}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function E(e,px,py,size,a=1){x.save();x.globalAlpha=a;x.font=`${size}px "Noto Color Emoji"`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py);x.restore()}
+function photo(n,t,t0,t1,z0,z1,fx,fy,tx=0,ty=0,tone=0){const k=pr(t,t0,t1);const z=z0+(z1-z0)*k;const im=IM[n];const base=Math.max(W/im.width,H/im.height)*z;const w=im.width*base,h=im.height*base;
+ const ox=(W-w)/2+(fx*(1-k)+tx*k)*(w-W)/2,oy=(H-h)/2+(fy*(1-k)+ty*k)*(h-H)/2;x.drawImage(im,ox,oy,w,h);}
+function grade(a=.0){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,12,16,.55)');g.addColorStop(.28,'rgba(10,12,16,.05)');g.addColorStop(.62,'rgba(10,12,16,.1)');g.addColorStop(1,'rgba(10,12,16,.82)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const v=x.createRadialGradient(W/2,H/2,500,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)}
+function grain(t){x.save();x.globalAlpha=.07;for(let i=0;i<260;i++){x.fillStyle=Math.random()<.5?'#fff':'#000';x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.restore()}
+
+// ---- auto-fit plaque: lines=[[text,color,size]], draws centered inside x 60..1020
+function fit(txt,size,w,maxW){x.save();let s=size;do{x.font=`${w} ${s}px ${F}`;if(x.measureText(txt).width<=maxW)break;s-=2}while(s>26);x.restore();return s}
+function plaque(lines,y,border,a,emoji,fixed){ if(!fixed) y=960+(y-330)*0.75; // emoji optional on left
+ const maxW=emoji?660:860;const items=lines.map(l=>{const s=fit(l[0],l[2]||56,900,maxW);x.save();x.font=`900 ${s}px ${F}`;const w=x.measureText(l[0]).width;x.restore();return {t:l[0],c:l[1]||'#fff',s,w}});
+ const lh=items.reduce((p,i)=>p+i.s*1.25,0)+50;const tw=Math.max(...items.map(i=>i.w))+(emoji?200:90);const bw=Math.min(960,tw);const bx=(W-bw)/2;
+ RR(bx,y,bw,lh,44,'rgba(20,22,26,.88)',border,a,5);let cy=y+25;
+ items.forEach(i=>{cy+=i.s*.625;T(i.t,emoji?W/2+70:W/2,cy,i.s,i.c,900,'center',a,false);cy+=i.s*.625});
+ if(emoji)E(emoji,bx+100,y+lh/2,84,a);return lh}
+
+const LS=[0,3.396,7.523,12.513,21.995,30.511,36.859,39.549,45.66];
+const CH=[
+[[['Таргет Meta',GOLD]],[['для русских бизнесов','#fff']],[['в Америке',GOLD]]],
+[[['За рекламу платите,','#fff']],[['а откуда клиенты —','#fff']],[['непонятно?',CORAL]]],
+[[['Кнопка «Продвигать»','#fff']],[['даёт лайки.',CORAL]],[['Заявки даёт ','#fff'],['настройка',MOSS]]],
+[[['Подрядчики, салоны,','#fff']],[['ногти и ресницы,','#fff']],[['риелторы, авто,','#fff']],[['клининг, переезды,','#fff']],[['бухгалтеры, репетиторы','#fff']]],
+[[['Аудитории по району','#fff']],[['и интересам','#fff']],[['Креативы ','#fff'],['RU + EN',GOLD]],[['Формы заявок','#fff']],[['и переписка в Direct','#fff']],[['Пиксель и аналитика',MOSS]]],
+[[['Видно, сколько стоит ','#fff'],['заявка',GOLD]],[['и сколько — ','#fff'],['клиент',GOLD]],[['Отчёт каждую неделю',MOSS]]],
+[[['Начать можно','#fff']],[['с тестового бюджета',MOSS]]],
+[[['Бесплатный аудит:','#fff']],[['где теряются заявки',CORAL]],[['Напишите в директ: ','#fff'],['АУДИТ',GOLD]]]];
+const SUB=[];CH.forEach((chs,li)=>{const a=LS[li],b=LS[li+1]-.1;const tot=chs.reduce((p,c)=>p+c.reduce((q,r)=>q+r[0].length,0),0);let t0=a;chs.forEach(c=>{const n=c.reduce((q,r)=>q+r[0].length,0);const d=(b-a)*n/tot;SUB.push([t0,t0+d,c]);t0+=d})});
+function subs(t){for(const [a,b,parts] of SUB){if(t>=a&&t<b+.05){const k=a===0?1:eo(pr(t,a,a+.15));const sz=66;let tot=0;x.save();x.font=`900 ${sz}px ${F}`;parts.forEach(p=>tot+=x.measureText(p[0]).width);x.restore();
+  const sc=Math.min(1,960/tot);x.save();x.translate(W/2,1470);x.scale(sc*(.94+.06*k),sc*(.94+.06*k));x.globalAlpha=k;let cx=-tot/2;
+  parts.forEach(p=>{x.save();x.font=`900 ${sz}px ${F}`;x.textAlign='left';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=14;x.strokeStyle='rgba(12,12,14,.95)';x.strokeText(p[0],cx,0);x.fillStyle=p[1];x.fillText(p[0],cx,0);cx+=x.measureText(p[0]).width;x.restore()});x.restore();return}}}
+function cover(im,px,py,w,h,r){x.save();x.beginPath();x.roundRect(px,py,w,h,r);x.clip();const i=IM[im];const sc=Math.max(w/i.width,h/i.height);const dw=i.width*sc,dh=i.height*sc;x.drawImage(i,px+(w-dw)/2,py+(h-dh)/2,dw,dh);x.restore()}
+// ---- feed ad mockup
+function adCard(t,img,head,sub,btn,a){
+ const X=60,Y=300,CW=960;x.save();x.globalAlpha=a;
+ RR(X,Y,CW,1230,48,'#1d2024','rgba(255,255,255,.12)',a,3);
+ x.beginPath();x.arc(X+70,Y+70,36,0,7);x.fillStyle=GOLD;x.fill();T('F',X+70,Y+72,40,GRAPH,900,'center',a,false);
+ T('Fabrika Business AI',X+130,Y+55,36,WHITE,800,'left',a,false);T('Спонсировано · 🌎',X+130,Y+98,28,'#A9AEB6',600,'left',a,false);T('•••',X+CW-70,Y+70,40,'#A9AEB6',900,'center',a,false);
+ cover(img,X,Y+130,CW,720,0);
+ // headline on photo
+ const g=x.createLinearGradient(0,Y+560,0,Y+850);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(X,Y+560,CW,290);
+ const hs=fit(head,84,900,880);T(head,W/2,Y+745,hs,GOLD,900,'center',a,false,12);
+ const ss=fit(sub,46,800,880);T(sub,W/2,Y+815,ss,WHITE,800,'center',a,false,8);
+ // footer
+ T('📩 заявки в Direct и на форму',X+40,Y+905,34,'#E9ECEF',700,'left',a,false);
+ RR(X+40,Y+960,CW-80,110,24,GOLD,null,a);T(btn,W/2,Y+1017,50,GRAPH,900,'center',a,false);
+ T('👍 ❤️ 💬   Реклама · таргет Meta',X+40,Y+1150,30,'#A9AEB6',700,'left',a,false);
+ x.restore()}
+function draw(t){
+ x.clearRect(0,0,W,H);x.fillStyle=GRAPH;x.fillRect(0,0,W,H);
+ const sh=t<.4?Math.sin(t*90)*(1-t/.4)*6:0;x.save();x.translate(sh,0);
+ const niches=[['05_contractor','🔨','Подрядчики'],['03_barber','💈','Салоны и барбершопы'],['02_nails','💅','Ногти и ресницы'],['06_realtor','🏠','Риелторы'],['11_auto','🚗','Авто и детейлинг'],['12_cleaning','🧽','Клининг'],['13_movers','📦','Переезды'],['14_tax','🧾','Бухгалтеры и tax'],['15_tutor','📚','Репетиторы и дет. центры']];
+ const nt=(21.995-12.513)/9;
+ if(t<3.396){ /* cover handled below, background graphite w/ photo blur */ photo('05_contractor',t,0,3.4,1.2,1.3,0,0,0,0);x.fillStyle='rgba(20,22,26,.78)';x.fillRect(0,0,W,H)}
+ else if(t<7.523)photo('03_barber',t,3.4,7.5,1.05,1.16,-.2,0,.15,0);
+ else if(t<12.513)photo('08_phone_hand',t,7.5,12.5,1.05,1.18,.2,0,-.15,0);
+ else if(t<21.995){const i=Math.min(8,Math.floor((t-12.513)/nt));const s0=12.513+i*nt;photo(niches[i][0],t,s0,s0+nt,1.05,1.17,.2,0,-.15,0)}
+ else if(t<30.511)photo('07_owner_desk',t,22,30.5,1.05,1.15,0,.1,0,0);
+ else if(t<36.859)photo('06_realtor',t,30.5,36.9,1.05,1.15,.2,0,-.1,0);
+ else if(t<39.549)photo('05_contractor',t,36.8,39.6,1.05,1.15,.2,0,-.1,0);
+ else photo('07_owner_desk',t,39.5,45.7,1.14,1.02,0,.1,0,0);
+ if(t>=3.396)grade();x.restore();
+ if(t<3.396){const a=1-pr(t,3.1,3.396);adCard(t,'05_contractor','ТАРГЕТ META','для русских бизнесов в Америке 🇺🇸','Написать  «АУДИТ»',a)}
+ if(t>=3.396&&t<7.523){const a=pr(t,3.4,3.7)*(1-pr(t,7.3,7.523));
+  const k1=eo(pr(t,3.7,4));plaque([['платите за рекламу',WHITE,56]],360,CORAL,a*k1,'💸');
+  const k2=eo(pr(t,5.2,5.5));plaque([['откуда клиент —',WHITE,54],['неизвестно',CORAL,64]],600,CORAL,a*k2,'❓')}
+ if(t>=7.523&&t<12.513){const a=pr(t,7.52,7.8)*(1-pr(t,12.3,12.513));
+  const k1=eo(pr(t,8,8.35));plaque([['«Продвигать» = лайки',CORAL,56]],360,CORAL,a*k1,'👍');
+  const k2=eo(pr(t,10,10.35));plaque([['настройка = заявки',MOSS,56]],580,MOSS,a*k2,'📩')}
+ if(t>=12.513&&t<21.995){const i=Math.min(8,Math.floor((t-12.513)/nt));const s0=12.513+i*nt;const k=eo(pr(t,s0,s0+.18))*(1-pr(t,s0+nt-.1,s0+nt));
+  plaque([[niches[i][2],WHITE,58]],420,GOLD,k,niches[i][1]);
+  T(`ниша ${i+1} из 9`,W/2,1190,36,'#E9ECEF',800,'center',k,true,8)}
+ if(t>=21.995&&t<30.511){const it=[[22.2,'🎯','Аудитории','район + интересы'],[24.3,'🎨','Креативы','видео, RU + EN'],[26.4,'📩','Заявки','форма + Direct'],[28.4,'📈','Пиксель','и аналитика']];
+  for(let i=0;i<4;i++){const a0=it[i][0],a1=i<3?it[i+1][0]:30.4;if(t>=a0&&t<a1){const k=eo(pr(t,a0,a0+.2))*(1-pr(t,a1-.12,a1));plaque([[it[i][2],WHITE,62],[it[i][3],GOLD,46]],360,GOLD,k,it[i][1])}}
+  T(`${Math.min(4,Math.floor((t-22.2)/2.1)+1)} из 4 · что входит в настройку`,W/2,1190,34,'#E9ECEF',800,'center',eo(pr(t,22.3,22.6))*(1-pr(t,30.1,30.5)),true,8)}
+ if(t>=30.511&&t<36.859){const a=pr(t,30.5,30.8)*(1-pr(t,36.6,36.859));
+  const k1=eo(pr(t,31,31.35));plaque([['цена заявки',WHITE,58],['видна ✅',MOSS,54]],340,GOLD,a*k1,'💰');
+  const k2=eo(pr(t,32.8,33.15));plaque([['цена клиента',WHITE,58],['видна ✅',MOSS,54]],590,GOLD,a*k2,'🤝');
+  const k3=eo(pr(t,34.8,35.15));plaque([['отчёт каждую неделю',WHITE,50]],840,MOSS,a*k3,'📊')}
+ if(t>=36.859&&t<39.549){const a=eo(pr(t,36.9,37.2))*(1-pr(t,39.35,39.549));plaque([['старт с тестового',WHITE,54],['бюджета 🧪',MOSS,60]],400,MOSS,a)}
+ if(t>=39.549){const a=pr(t,39.55,39.9);const k=eo(pr(t,41.5,42.2)),pul=1+.025*Math.sin(t*7);
+  T('Бесплатный аудит рекламы',W/2,930,50,WHITE,900,'center',a,true,10);
+  x.save();x.translate(W/2,1130);x.scale(pul*k,pul*k);RR(-440,-110,880,220,56,GOLD,null);T('АУДИТ',0,5,140,GRAPH,900,'center',1,false);x.restore();
+  T('✍️ напишите слово в директ',W/2,1310,44,WHITE,900,'center',k,true,8);
+  T('Рекламный аудит · реклама создана с помощью ИИ',W/2,1590,24,'rgba(255,255,255,.55)',700,'center',a,false)}
+ if(t>=3.396)subs(t);grain(t);
+}
+window.draw=draw;
+</script></body></html>
