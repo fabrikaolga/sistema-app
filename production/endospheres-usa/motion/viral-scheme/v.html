@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=1080,H=1920;
+const F='Inter, "DejaVu Sans", sans-serif';
+const GOLD='#F2E27D',RED='#FF6F61',TEAL='#6CC24A',WHITE='#fff',NAVY='#25282D';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const eo=t=>1-Math.pow(1-cl(t),3);
+const ib=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const prog=(t,a,b)=>cl((t-a)/(b-a));
+function T(s,px,py,size,col,w=800,al='center',alpha=1,sh=true){x.save();x.globalAlpha=alpha;x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';
+ if(sh){x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=18;x.shadowOffsetY=4}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function RR(px,py,w,h,r,fill,stroke,alpha=1){x.save();x.globalAlpha=alpha;x.beginPath();x.roundRect(px,py,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.lineWidth=4;x.strokeStyle=stroke;x.stroke()}x.restore()}
+function E(e,px,py,size,alpha=1){x.save();x.globalAlpha=alpha;x.font=`${size}px "Noto Color Emoji"`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py);x.restore()}
+function bg(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#23262B');g.addColorStop(.5,'#31353B');g.addColorStop(1,'#1E2024');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();const r=x.createRadialGradient(W/2,H/2,50,W/2,H/2,900);r.addColorStop(0,'rgba(242,226,125,.10)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,W,H);x.restore();
+ x.save();x.globalAlpha=.05;for(let i=0;i<30;i++){x.fillStyle='#fff';const px=(i*137+t*10)%W,py=(i*251)%H;x.fillRect(px,py,3,3)}x.restore()}
+// layout: safe zone y 285..1635
+const GX=160,GY=590,CELL=76;
+function dot(i,state,t){const r=Math.floor(i/10),cc=i%10;const px=GX+cc*CELL+CELL/2,py=GY+r*CELL+CELL/2;let col='#D5D8DE',a=1,s=24;
+ if(state==='red'){col=RED}else if(state==='gray'){col='#6A6F78';a=.45}else if(state==='orange'){col='#FF9E8F'}else if(state==='gold'){col=GOLD;s=30}else if(state==='green'){col=TEAL}
+ x.save();x.globalAlpha=a;if(state==='gold'){x.shadowColor=GOLD;x.shadowBlur=30}x.beginPath();x.arc(px,py,s*.5+4,0,7);x.fillStyle=col;x.fill();x.restore()}
+function draw(t){
+ bg(t);
+ // top persistent plaque
+ RR(60,300,960,76,22,'rgba(255,200,61,.14)',GOLD);
+ T('ПРИМЕР · ЦИФРЫ УСЛОВНЫЕ',W/2,338,38,GOLD,800);
+ // states per dot
+ const s1=prog(t,9,12),s2=prog(t,15.5,18.5),s3=prog(t,22,25),s4=prog(t,27,29);
+ // scene 0: COVER 0-4.6 (fully visible from frame 0)
+ if(t<4.7){const a=t<4.2?1:1-prog(t,4.2,4.7);const pul=1+.06*Math.sin(t*5);
+  T('100 ЗАЯВОК',W/2,470,150,WHITE,900,'center',a);
+  x.save();x.globalAlpha=a;
+  for(let i=0;i<100;i++){const gold=i>=92;const r=Math.floor(i/10),cc=i%10;const px=GX+cc*CELL+CELL/2,py=640+r*CELL+CELL/2;
+   x.beginPath();x.arc(px,py,gold?(15+5*Math.sin(t*5))+0:19,0,7);x.fillStyle=gold?GOLD:'rgba(255,111,97,.6)';if(gold){x.shadowColor=GOLD;x.shadowBlur=26}else x.shadowBlur=0;x.fill();x.shadowBlur=0}
+  x.restore();
+  x.save();x.translate(W/2,1500);x.scale(pul,pul);T('8 КЛИЕНТОВ',0,0,140,GOLD,900,'center',a);x.restore();
+  T('Где остальные 92?',W/2,1590,60,WHITE,800,'center',a);
+  E('📩',250,592,66,a);E('➡️',430,592,56,a);E('😱',620,592,66,a);E('➡️',790,592,56,a);E('🤝',930,592,66,a);
+ }
+ // scene 1: setup 4.4-9
+ if(t>=4.4&&t<9.3){const a=prog(t,4.4,5)*(1-prog(t,8.8,9.3));
+  
+  const rows=[['💰 Реклама','$2 000',WHITE],['📩 Заявок','100',WHITE],['🙋 Пришло клиентов','8',TEAL],['💵 Цена клиента','$250',GOLD]];
+  rows.forEach((r,i)=>{const k=eo(prog(t,5+i*.5,5.5+i*.5))*a;const y=700+i*220;
+   RR(80,y-90,920,180,36,'rgba(255,255,255,.12)',i==3?GOLD:null,k);
+   T(r[0],130,y,56,WHITE,800,'left',k);T(r[1],960,y,100,r[2],900,'right',k)});
+ }
+ // grid scenes 9..29
+ if(t>=8.8&&t<29.5){const ga=prog(t,8.8,9.6)*(1-prog(t,28.8,29.5));
+  x.save();x.globalAlpha=ga;
+  for(let i=0;i<100;i++){let st='base';
+   if(i<40&&s1>(i/40)*.9)st='red';
+   if(i>=40&&i<70&&s2>((i-40)/30)*.9)st='gray';
+   if(i>=70){ if(t>=19.5&&t<22)st='green'; if(t>=22){ st=(i-70<22&&s3>((i-70)/22)*.9)?'orange':'green'} if(t>=27&&i-70>=22)st='gold'}
+   if(i<40&&t>=15.5)st=i<40&&s1>=1?'red':st; if(i>=40&&i<70&&t>=18.5)st='gray'; if(i<40&&t>=15.5)st='red';
+   dot(i,st,t)}
+  x.restore();
+  // counters / captions
+  const cap=(a1,b1,l1,l2,col)=>{const k=eo(prog(t,a1,a1+.5))*(1-prog(t,b1-.4,b1))*ga;
+    RR(60,1410,960,170,34,'rgba(24,26,30,.95)',col,k);T(l1,W/2,1495,70,col,900,'center',k)};
+  // headline on top of grid
+  const hd=(a1,b1,txt,col,em)=>{const k=eo(prog(t,a1,a1+.4))*(1-prog(t,b1-.3,b1))*ga;T(txt,W/2,480,64,col,900,'center',k);E(em,85,480,76,k);E(em,995,480,76,k)};
+  hd(9,15.5,'ШАГ 1 · Без ответа',RED,'⏰');hd(15.5,22,'ШАГ 2 · Не дожали',GOLD,'🤷');hd(22,27.3,'ШАГ 3 · Не напомнили',RED,'📅');hd(27.3,29.5,'Остались клиенты',TEAL,'🎉');
+  cap(9.2,15.5,'40 — без ответа','',RED);
+  cap(15.7,22,'ещё 30 — не дожали','',GOLD);
+  cap(22.2,27.3,'22 из 30 не пришли','',RED);
+  const k4=eo(prog(t,27.3,28))*(1-prog(t,28.8,29.4));
+  RR(60,1410,960,170,34,'rgba(24,26,30,.95)',TEAL,k4);T('8 из 100 · $250 за клиента',W/2,1495,58,TEAL,900,'center',k4);
+ }
+ // scene: twist 29.4-35
+ if(t>=29.2&&t<35.4){const a=prog(t,29.2,29.8)*(1-prog(t,34.9,35.4));
+  T('Реклама та же.',W/2,640,92,WHITE,900,'center',a*eo(prog(t,29.3,30)));
+  T('Бюджет тот же.',W/2,790,92,WHITE,900,'center',a*eo(prog(t,30.4,31.1)));
+  const k=eo(prog(t,31.8,32.6));
+  RR(70,960,940,420,36,'rgba(255,200,61,.12)',GOLD,a*k);
+  E('💡',W/2,908,96,a*k);
+  T('Всё решает',W/2,1090,76,'#D5D8DE',800,'center',a*k);
+  T('ПОСЛЕ',W/2,1195,100,GOLD,900,'center',a*k);
+  T('ЗАЯВКИ',W/2,1315,110,GOLD,900,'center',a*k);
+ }
+ // CTA 35-42
+ if(t>=35){const a=prog(t,35,35.6);
+  T('Разберу ваш бизнес',W/2,560,76,WHITE,900,'center',a*eo(prog(t,35,35.7)));
+  
+  T('🎁 Бесплатно',W/2,740,76,TEAL,800,'center',a*eo(prog(t,35.5,36.2)));
+  const k=eo(prog(t,36.2,37)),pul=1+.025*Math.sin(t*6);
+  x.save();x.translate(W/2,1010);x.scale(pul*k,pul*k);RR(-440,-170,880,340,46,GOLD,null);
+  T('Пиши в директ',0,-70,64,NAVY,900,'center',1,false);T('«СХЕМА»',0,50,130,NAVY,900,'center',1,false);x.restore();
+  E('👇',W/2,1245,84,a*eo(prog(t,37,37.6)));
+  T('FABRIKA BUSINESS AI',W/2,1500,44,'#D5D8DE',800,'center',a*eo(prog(t,37.8,38.4)));
+ }
+}
+window.draw=draw;draw(0);
+</script></body></html>
