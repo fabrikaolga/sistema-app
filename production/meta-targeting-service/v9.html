@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=1080,H=1920;
+const F='"Inter Display", Inter, sans-serif';
+const GOLD='#F2E27D',CORAL='#FF7A6B',MOSS='#8BE35A',GRAPH='#25282D',WHITE='#fff';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const eo=t=>1-Math.pow(1-cl(t),3);const pr=(t,a,b)=>cl((t-a)/(b-a));
+const names=['01_night_phone','02_nails','03_barber','04_medspa','05_contractor','06_realtor','07_owner_desk','08_phone_hand','09_dentist','10_lawyer','11_auto','12_cleaning','13_movers','14_tax','15_tutor','16_remodel','17_roof'];
+const IM={};let loaded=0;names.forEach(n=>{const i=new Image();i.onload=()=>loaded++;i.src='g/'+n+'.jpg';IM[n]=i});
+window.ready=()=>loaded===names.length;
+function RR(px,py,w,h,r,fill,stroke,a=1,lw=4){x.save();x.globalAlpha=a;x.beginPath();x.roundRect(px,py,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.lineWidth=lw;x.strokeStyle=stroke;x.stroke()}x.restore()}
+function T(s,px,py,size,col,w=900,al='center',a=1,sh=true,stroke=null){x.save();x.globalAlpha=a;x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';
+ if(stroke){x.lineJoin='round';x.lineWidth=stroke;x.strokeStyle='rgba(10,10,12,.9)';x.strokeText(s,px,py)}
+ if(sh){x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=22;x.shadowOffsetY=5}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function E(e,px,py,size,a=1){x.save();x.globalAlpha=a;x.font=`${size}px "Noto Color Emoji"`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py);x.restore()}
+function photo(n,t,t0,t1,z0,z1,fx,fy,tx=0,ty=0,tone=0){const k=pr(t,t0,t1);const z=z0+(z1-z0)*k;const im=IM[n];const base=Math.max(W/im.width,H/im.height)*z;const w=im.width*base,h=im.height*base;
+ const ox=(W-w)/2+(fx*(1-k)+tx*k)*(w-W)/2,oy=(H-h)/2+(fy*(1-k)+ty*k)*(h-H)/2;x.drawImage(im,ox,oy,w,h);}
+function grade(a=.0){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,12,16,.55)');g.addColorStop(.28,'rgba(10,12,16,.05)');g.addColorStop(.62,'rgba(10,12,16,.1)');g.addColorStop(1,'rgba(10,12,16,.82)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const v=x.createRadialGradient(W/2,H/2,500,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)}
+function grain(t){x.save();x.globalAlpha=.07;for(let i=0;i<260;i++){x.fillStyle=Math.random()<.5?'#fff':'#000';x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.restore()}
+
+// ---- auto-fit plaque: lines=[[text,color,size]], draws centered inside x 60..1020
+function fit(txt,size,w,maxW){x.save();let s=size;do{x.font=`${w} ${s}px ${F}`;if(x.measureText(txt).width<=maxW)break;s-=2}while(s>26);x.restore();return s}
+function plaque(lines,y,border,a,emoji,fixed){ if(!fixed) y=960+(y-330)*0.75; // emoji optional on left
+ const maxW=emoji?660:860;const items=lines.map(l=>{const s=fit(l[0],l[2]||56,900,maxW);x.save();x.font=`900 ${s}px ${F}`;const w=x.measureText(l[0]).width;x.restore();return {t:l[0],c:l[1]||'#fff',s,w}});
+ const lh=items.reduce((p,i)=>p+i.s*1.25,0)+50;const tw=Math.max(...items.map(i=>i.w))+(emoji?200:90);const bw=Math.min(960,tw);const bx=(W-bw)/2;
+ RR(bx,y,bw,lh,44,'rgba(20,22,26,.88)',border,a,5);let cy=y+25;
+ items.forEach(i=>{cy+=i.s*.625;T(i.t,emoji?W/2+70:W/2,cy,i.s,i.c,900,'center',a,false);cy+=i.s*.625});
+ if(emoji)E(emoji,bx+100,y+lh/2,84,a);return lh}
+
+
+
+
+
+const GREEN='#43D05A',RED='#FF4D4D',BG='#1A1A1A';
+const K=1/1.15;const LS=[0,6.530612,17.449796,26.044082,33.358367,42.527347,49.449796,55.092245,61.701224].map(v=>v*K);
+const CH=[
+[[['Сколько стоит','#fff']],[['ОДИН клиент',GOLD]],[['из вашей рекламы?','#fff']],[['Не знаете — деньги горят',RED]]],
+[[['Салоны, ремонт, авто,','#fff']],[['клининг, переезды,','#fff']],[['бухгалтеры —','#fff']],[['нажали «Продвигать»,','#fff']],[['а клиентов нет',RED]]],
+[[['Лайки не платят','#fff']],[['за услуги',RED]],[['Нужны те, кто рядом','#fff']],[['и ищет вашу услугу',GREEN]]],
+[[['Это таргетированная','#fff']],[['реклама Meta',GOLD]],[['в Instagram и Facebook','#fff']]],
+[[['Цель — поток заявок,','#fff']],[['а не лайки',GOLD]],[['Видно цену заявки','#fff']],[['и клиента',GREEN]]],
+[[['Разбираться в','#fff']],[['настройках не нужно',GREEN]],[['Старт с малого бюджета,','#fff']],[['отчёт каждую неделю',GOLD]]],
+[[['20 лет в финансах','#fff']],[['и продажах',GOLD]],[['Заявка = деньги','#fff']]],
+[[['Где теряются','#fff']],[['ваши заявки?',RED]],[['Напишите «Аудит»','#fff'],[' в директ',GOLD]]]];
+const SUB=[];CH.forEach((chs,li)=>{const a=LS[li],b=LS[li+1]-.08;const tot=chs.reduce((p,c)=>p+c.reduce((q,r)=>q+r[0].length,0),0);let t0=a;chs.forEach(c=>{const n=c.reduce((q,r)=>q+r[0].length,0);const d=(b-a)*n/tot;SUB.push([t0,t0+d,c]);t0+=d})});
+function subs(t){for(const [a,b,parts] of SUB){if(t>=a&&t<b+.05){const k=eo(pr(t,a,a+.15));const sz=64;let tot=0;x.save();x.font=`900 ${sz}px ${F}`;parts.forEach(p=>tot+=x.measureText(p[0]).width);x.restore();
+  const sc=Math.min(1,950/tot);x.save();x.translate(W/2,1545);x.scale(sc*(.95+.05*k),sc*(.95+.05*k));x.globalAlpha=t<.2?1:k;let cx=-tot/2;
+  parts.forEach(p=>{x.save();x.font=`900 ${sz}px ${F}`;x.textAlign='left';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=16;x.strokeStyle='rgba(8,9,11,.96)';x.strokeText(p[0],cx,0);x.fillStyle=p[1];x.fillText(p[0],cx,0);cx+=x.measureText(p[0]).width;x.restore()});x.restore();return}}}
+function shade(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(8,9,11,.35)');g.addColorStop(.3,'rgba(8,9,11,0)');g.addColorStop(.42,'rgba(8,9,11,.35)');g.addColorStop(1,'rgba(8,9,11,.88)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+function panel(y,h,a,bord){RR(50,y,980,h,40,'rgba(14,15,18,.80)',bord||null,a,4)}
+function tag(txt,a){const s=fit(txt,34,800,700);x.save();x.font=`800 ${s}px ${F}`;const w=x.measureText(txt).width+60;x.restore();RR(60,300,w,66,33,'rgba(14,15,18,.82)',GOLD,a,3);T(txt,90,334,s,'#fff',800,'left',a,false)}
+function tile(px,py,label,n,col,a,win){RR(px,py,470,190,32,win?'rgba(18,50,24,.92)':'rgba(24,25,28,.92)',col,a,win?6:3);T(label,px+30,py+48,32,'#C9CED6',800,'left',a,false);T(String(n),px+120,py+130,110,col,900,'center',a,false);T('заявок',px+300,py+130,40,'#fff',800,'center',a,false)}
+function rowc(icon,txt,col,y,a,h){h=h||140;RR(70,y,940,h,32,'rgba(20,21,24,.92)',col,a,4);RR(70,y,12,h,6,col,null,a);E(icon,150,y+h/2+4,64,a);T(txt,225,y+h/2+2,fit(txt,50,900,740),'#fff',900,'left',a,false)}
+
+const PH=[['16_remodel','🔨 пример ниши: ремонт'],['12_cleaning','🧽 пример ниши: клининг'],['14_tax','🧾 пример ниши: бухгалтеры'],['02_nails','💅 пример ниши: салоны'],['13_movers','📦 пример ниши: переезды'],['11_auto','🚗 пример ниши: авто'],['07_owner_desk',''],['06_realtor','']];
+function draw(t){
+ x.clearRect(0,0,W,H);x.fillStyle='#2a2d33';x.fillRect(0,0,W,H);
+ let sc=0;for(let i=0;i<8;i++)if(t>=LS[i])sc=i;
+ const sh=t<.35?Math.sin(t*90)*(1-t/.35)*6:0;x.save();x.translate(sh,0);
+ photo(PH[sc][0],t,LS[sc],LS[sc+1],1.04,1.14,(sc%2?.2:-.2),0,(sc%2?-.15:.15),0);shade();x.restore();
+ const A=(a,b)=>t<.1?1:pr(t,a,a+.25)*(1-pr(t,b-.2,b));const L=(i)=>[LS[i],LS[i+1]];
+ const ST=(i,d)=>eo(pr(t,LS[i]+d,LS[i]+d+.45));
+ if(PH[sc][1])tag(PH[sc][1],A(LS[sc],LS[sc+1]));
+ if(sc===0){const a=1-pr(t,LS[1]-.25,LS[1]);panel(760,600,a,RED);
+  T('СКОЛЬКО СТОИТ',W/2,830,60,'#fff',900,'center',a,false);T('ОДИН КЛИЕНТ',W/2,935,118,GOLD,900,'center',a,false);T('ИЗ ВАШЕЙ РЕКЛАМЫ?',W/2,1035,64,'#fff',900,'center',a,false);
+  RR(110,1100,860,150,36,'rgba(255,77,77,.20)',RED,a,4);T('не знаете — деньги горят 🔥',W/2,1175,fit('не знаете — деньги горят 🔥',54,900,800),RED,900,'center',a,false)}
+ if(sc===1){const a=A(...L(1));panel(780,620,a,GOLD);T('УЗНАЁТЕ СЕБЯ?',W/2,840,50,GOLD,900,'center',a,false);
+  const ch=[['💅','салоны'],['🔨','ремонт'],['🚗','авто'],['🧽','клининг'],['📦','переезды'],['🧾','бухгалтеры']];
+  ch.forEach((c,i)=>{const col=i%3,row=Math.floor(i/3);const k=ST(1,.3+i*.9);const px=70+col*315,py=890+row*130;RR(px,py,295,112,28,'rgba(40,42,48,.95)',GREEN,a*k,3);E(c[0],px+52,py+58,54,a*k);T(c[1],px+168,py+58,fit(c[1],34,900,170),'#fff',900,'center',a*k,false)});
+  const k=ST(1,6.5);RR(70,1170,940,170,36,'rgba(255,77,77,.20)',RED,a*k,4);T('нажали «Продвигать» →',W/2,1230,46,'#fff',900,'center',a*k,false);T('лайки есть, клиентов нет 📵',W/2,1295,48,RED,900,'center',a*k,false)}
+ if(sc===2){const a=A(...L(2));rowc('👍','лайки не платят за услуги',RED,830,a*ST(2,.3),170);rowc('📍','показ тем, кто рядом',GREEN,1030,a*ST(2,3.6),150);rowc('🔎','и прямо сейчас ищет услугу',GREEN,1200,a*ST(2,5.2),150)}
+ if(sc===3){const a=A(...L(3));panel(780,200,a,GOLD);T('ТАРГЕТИРОВАННАЯ РЕКЛАМА META',W/2,845,fit('ТАРГЕТИРОВАННАЯ РЕКЛАМА META',50,900,920),GOLD,900,'center',a,false);T('Instagram + Facebook',W/2,920,40,'#fff',800,'center',a,false);
+  rowc('📍','по району',GREEN,1000,a*ST(3,1.6),115);rowc('❤️','по интересам',GREEN,1130,a*ST(3,3),115);rowc('🔎','по поведению',GREEN,1260,a*ST(3,4.4),115)}
+ if(sc===4){const a=A(...L(4));rowc('📩','поток заявок, а не лайки',GREEN,830,a*ST(4,.3),150);rowc('💰','видна цена заявки и клиента',GOLD,1000,a*ST(4,3.2),150);rowc('🎯','бюджет не на случайных людей',GOLD,1170,a*ST(4,6),150)}
+ if(sc===5){const a=A(...L(5));rowc('🧩','разбираться в настройках не нужно',GREEN,830,a*ST(5,.3),150);rowc('🧪','старт с небольшого бюджета',GREEN,1000,a*ST(5,2.6),150);rowc('📊','отчёт простым языком раз в неделю',GOLD,1170,a*ST(5,4.4),150)}
+ if(sc===6){const a=A(...L(6));panel(780,540,a,GOLD);T('20 ЛЕТ',W/2,900,190,GOLD,900,'center',a,false);T('в финансах и продажах',W/2,1030,56,'#fff',900,'center',a,false);const k=ST(6,2.2);T('заявка = деньги, не лайки 💰',W/2,1150,fit('заявка = деньги, не лайки 💰',50,900,900),GREEN,900,'center',a*k,false)}
+ if(sc===7){const a=A(LS[7],LS[8]+1);const k=eo(pr(t,LS[7]+1.8,LS[7]+2.4)),pul=1+.02*Math.sin(t*7);
+  panel(780,650,a,GOLD);T('БЕСПЛАТНЫЙ РАЗБОР РЕКЛАМЫ',W/2,845,fit('БЕСПЛАТНЫЙ РАЗБОР РЕКЛАМЫ',54,900,920),'#fff',900,'center',a,false);
+  x.save();x.translate(W/2,1040);x.scale(pul*k,pul*k);RR(-400,-100,800,200,50,GREEN,null,1);T('АУДИТ',0,6,140,'#14161A',900,'center',1,false);x.restore();
+  T('слово «Аудит» в директ ✍️',W/2,1200,44,'#fff',900,'center',a,false);
+  T('салоны · ремонт · авто · клининг · переезды · бухгалтеры',W/2,1275,30,'#C9CED6',700,'center',a,false);
+  T('визуал создан ИИ · без гарантий результата',W/2,1620,22,'rgba(255,255,255,.7)',600,'center',a,false)}
+ subs(t);grain(t);
+}
+window.draw=draw;
+</script></body></html>
